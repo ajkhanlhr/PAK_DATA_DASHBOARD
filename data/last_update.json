@@ -3,17 +3,7 @@
  "notes": [
   "World Bank: series to 2025",
   "Bureau of Statistics: prices to Nov 2026",
-  "IMF: not reachable"
+  "IMF: not reachable, last outlook kept"
  ],
- "changed": [
-  "growth_long",
-  "macro_annual",
-  "money_yearly",
-  "world_bank_more",
-  "people",
-  "more_measures",
-  "monthly",
-  "kpis",
-  "inflation_by_category"
- ]
+ "changed": []
 }
