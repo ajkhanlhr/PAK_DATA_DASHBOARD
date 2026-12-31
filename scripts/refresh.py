@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refreshes the PAK_ECO_BD data files that a script may fetch by itself: World Bank, IMF and Pakistan Bureau of Statistics.
+"""Refreshes the PAK_ECO_DB data files that a script may fetch by itself: World Bank, IMF and Pakistan Bureau of Statistics.
    python3 refresh.py DATA_DIR [worldbank] [neighbours] [prices] [imf] [rates]
 The Pakistan Stock Exchange is left out on purpose: its terms forbid automated collection and republishing.
 Writes only files whose content changed and prints one line for each source. A source that fails leaves its files as they were."""

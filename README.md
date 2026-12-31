@@ -1,6 +1,6 @@
 # PAK_DATA_DASHBOARD
 
-PAK_ECO_BD: an interactive dashboard of Pakistan's economy, built on public data. It covers growth, sectors, industry, trade, fiscal and monetary policy, prices and debt, with analysis for government, business, researchers and the general public.
+PAK_ECO_DB: an interactive dashboard of Pakistan's economy, built on public data. It covers growth, sectors, industry, trade, fiscal and monetary policy, prices and debt, with analysis for government, business, researchers and the general public.
 
 A plain website: no server, and no account needed to read it.
 
