@@ -1,0 +1,19 @@
+sector,subsector,q1_fy26,q2_fy26,q3_fy26,q1_fy27
+Agriculture,Important crops,-0.99,0.77,1.1,14.59
+Agriculture,Other crops,1.93,2.39,2.27,5.11
+Agriculture,Cotton ginning,-11.53,-0.55,6.44,3.36
+Agriculture,Livestock,4.67,3.68,3.7,2.68
+Agriculture,Forestry,2.83,2.01,1.62,6.78
+Agriculture,Fishing,0.87,1.47,1.37,0.38
+Industry,Mining and quarrying,-3.69,-2.54,-2.55,9.9
+Industry,Large-scale manufacturing,3.93,5.71,9.53,1.93
+Industry,"Electricity, gas and water",21.68,16.98,-13.53,-4.87
+Industry,Construction,16.19,6.42,0.48,3.75
+Services,Wholesale and retail trade,3.12,4.66,4.13,2.17
+Services,Transport and storage,1.97,2.09,2.02,2.97
+Services,Information and communication,-7.63,-1.27,9.78,17.43
+Services,Finance and insurance,6.69,2.94,2.9,2.94
+Services,Public administration,10.14,10.12,8.88,1.46
+Services,Education,4.66,4.39,4.14,3.57
+Services,Health and social work,4.39,4.1,4.07,5.03
+Services,Other private services,3.16,3.24,3.35,3.35

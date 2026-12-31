@@ -1,0 +1,22 @@
+id,group,indicator,value,unit,previous,change,period,compared_with,source
+gdp,Growth,Real GDP growth,3.84,%,3.86,-0.02,Jul-Sep 2026,a year earlier,PBS via Business Recorder
+gdp_fy26,Growth,"Real GDP growth, full year FY26",3.73,%,3.11,0.62,FY26 (revised),FY25,PBS via Business Recorder
+cpi,Prices,Consumer price inflation,9.7,%,6.1,3.6,Nov 2026,Nov 2025,Pakistan Bureau of Statistics
+core_urban,Prices,Urban core inflation,7.6,%,7.8,-0.2,Nov 2026,Oct 2026,Pakistan Bureau of Statistics
+policy,Money,SBP policy rate,12.0,%,,,14 Dec 2026,,State Bank of Pakistan
+credit,Money,"Private credit, annual growth",18.9,%,-3.4,22.3,18 Dec 2026,a year earlier,"Finance ministry outlook, Dec 2026"
+reserves,External,SBP reserves,22.5,$bn,18.4,4.1,18 Dec 2026,end-June 2026,"Finance ministry outlook, Dec 2026"
+pkr,External,Rupees per US dollar,276.1,Rs,280.2,-4.1,29 Dec 2026,a year earlier,"Finance ministry outlook, Dec 2026"
+ca,External,Current account balance,-0.982,$bn,-1.046,0.064,Jul-Nov 2026,a year earlier,"Finance ministry outlook, Dec 2026"
+remit,External,Workers' remittances,18.5,$bn,16.1,2.4,Jul-Nov 2026,a year earlier,"Finance ministry outlook, Dec 2026"
+exports,External,Goods exports,14.2,$bn,12.8,1.4,Jul-Nov 2026,a year earlier (worked out from +10.9%),"Finance ministry outlook, Dec 2026"
+imports,External,Goods imports,29.7,$bn,25.7,4.0,Jul-Nov 2026,a year earlier (worked out from +15.5%),"Finance ministry outlook, Dec 2026"
+fdi,External,Foreign direct investment,1.125,$bn,0.944,0.181,Jul-Nov 2026,a year earlier,"Finance ministry outlook, Dec 2026"
+fbr,Public finances,FBR tax collected,5035.6,Rs bn,4733.7,301.9,Jul-Nov 2026,a year earlier,"Finance ministry outlook, Dec 2026"
+fbr_target,Public finances,FBR collection against target,95.7,%,,,Jul-Nov 2026,,"Finance ministry outlook, Dec 2026"
+markup,Public finances,Interest payments,2550.7,Rs bn,2219.9,330.8,Jul-Oct 2026,a year earlier (worked out from +14.9%),"Finance ministry outlook, Dec 2026"
+primary,Public finances,"Primary surplus, share of GDP",2.4,%,2.8,-0.4,Jul-Oct 2026,a year earlier,"Finance ministry outlook, Dec 2026"
+mcap,Market,Stock market value,18.18,Rs tn,19.59,-1.41,29 Dec 2026,a year earlier,"Finance ministry outlook, Dec 2026"
+debt,Public finances,Central government debt,83.59,Rs tn,76.97,6.62,Oct 2026,a year earlier,State Bank of Pakistan
+m2,Money,"Money supply (M2), annual growth",11.4,%,12.8,-1.4,27 Nov 2026,9 Oct 2026,"State Bank, 14 Dec 2026"
+lsm,Growth,"Large factory output, annual growth",2.1,%,0.4,1.7,Jul-Sep 2026,the quarter before,"State Bank, 14 Dec 2026"

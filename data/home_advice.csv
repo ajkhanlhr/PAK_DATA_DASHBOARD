@@ -1,0 +1,21 @@
+group,when,action,why
+Governments,int_rev>30,Cut the interest bill first,"Interest took Rs {int_rev:.0f} of every Rs 100 of revenue in {actual_year}. Keep a surplus before interest ({primary:.1f}% of GDP in {primary.period}) and borrow for longer terms, so a jump in rates hurts less."
+Governments,,"Bring untaxed income in, rather than raising rates again","The {plan_year} budget asks tax officers for Rs {tax_target:,.0f}bn, {tax_jump:.0f}% more than was collected in {actual_year}. Shops, farms and property pay little for their size."
+Governments,education<4,"Protect schools, health and water from budget cuts","Education gets {education:.1f}% of GDP. Development spending gets Rs {dev_share:.0f} of every Rs 100 in the {plan_year} federal budget, against Rs {dev_share_old:.0f} in {old_year}."
+Governments,cpi>7,Do not undo the fight against prices,"With inflation at {cpi:.1f}%, broad subsidies and new money would push it up. Help poor families directly with cash instead."
+Governments,,Fix electricity and loss-making state firms,Their losses end up in the budget or in bills. This is the reform most likely to lower costs for exporters.
+Corporate Sector,policy>=10,Plan for costly loans for now,"The policy rate is {policy:.1f}% and banks lend to each other for a year at {kibor:.1f}%. Put projects first that pay back quickly or save energy, and avoid heavy short-term borrowing."
+Corporate Sector,policy<10,Use lower rates to invest,The policy rate is {policy:.1f}%. Lock in longer loans while they are cheaper.
+Corporate Sector,,"Sell more abroad, and beyond textiles","Exports of goods and services are {exp_pct:.0f}% of GDP. Rice, chemicals, surgical goods and IT services spread the risk when one market weakens."
+Corporate Sector,imports>exports,Protect yourself from a weaker rupee,"Imports are {imp_ratio:.1f} times exports, so the rupee (Rs {pkr:.0f} to the dollar) stays exposed to oil prices. Match dollar costs with dollar income where you can."
+Corporate Sector,,Invest in skills,Women’s workforce rate is {women:.0f}% of men’s. Hiring and training women is the largest unused source of staff.
+Educationists and Researchers,,Study why growth keeps stopping,"Growth has averaged {gdp_avg:.1f}% since 2000, with fast years followed by dollar shortages. The Trade and Budget tabs hold the series to test this."
+Educationists and Researchers,,Measure what budgets achieve,"The Budget tab lists {plan_count:.0f} years of allocations. Link them to school results, health and jobs by district."
+Educationists and Researchers,,Teach for the jobs that are growing,Exports of computer and information services reached ${it:.1f}bn in {wb_year:.0f}. Courses built with employers would help graduates find such work.
+Educationists and Researchers,,"Push for newer, open data","Some public series here stop in 2022 or earlier. Universities can ask the Bureau of Statistics and State Bank for regular, downloadable files."
+A Layman,cpi>7,Expect prices to keep rising,"A basket that cost Rs 1,000 a year ago costs about Rs {basket:,.0f} now. Compare any pay rise with {cpi:.1f}%."
+A Layman,cpi<=7,"Prices are calmer, but not falling","A basket that cost Rs 1,000 a year ago costs about Rs {basket:,.0f} now."
+A Layman,real>=0,Check what your savings earn,"Money kept as cash loses about {cpi:.0f}% of its value in a year. Banks paid {deposit:.1f}% on average deposits in {margin_month}, so compare accounts and government savings schemes."
+A Layman,policy>=10,Avoid new expensive debt,"With the policy rate at {policy:.1f}%, credit cards and personal loans cost far more than that."
+A Layman,,Spend first on skills and children’s schooling,They protect a family better than anything else when prices rise. Digital skills can earn in dollars from home.
+A Layman,,Be careful with “guaranteed” returns,Anything promising far more than the {bill:.1f}% the government pays on three-month bills carries real risk or is a fraud.

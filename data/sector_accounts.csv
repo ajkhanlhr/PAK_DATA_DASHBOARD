@@ -1,0 +1,76 @@
+sector,firms,year,sales_rs_bn,profit_rs_bn,margin_pct,interest_cover,debt_to_equity
+All sectors,100,2019,4530.2,286.4,6.3,4.2,0.45
+All sectors,100,2020,4464.3,373.3,8.4,5.2,0.41
+All sectors,100,2021,6006.4,596.4,9.9,9.4,0.4
+All sectors,100,2022,8179.4,610.2,7.5,5.9,0.43
+All sectors,100,2023,9305.8,768.5,8.3,4.9,0.39
+Textiles,27,2019,466.5,19.7,4.2,2.4,0.87
+Textiles,27,2020,501.6,20.0,4.0,2.6,0.95
+Textiles,27,2021,702.0,70.6,10.1,6.4,0.9
+Textiles,27,2022,812.3,50.1,6.2,3.2,0.94
+Textiles,27,2023,1001.7,30.2,3.0,1.8,0.93
+Sugar,3,2019,63.3,0.4,0.7,1.1,0.87
+Sugar,3,2020,69.4,3.8,5.5,2.7,1.07
+Sugar,3,2021,76.8,8.3,10.8,4.0,0.88
+Sugar,3,2022,125.1,8.1,6.5,2.5,0.59
+Sugar,3,2023,122.7,10.9,8.9,4.1,0.77
+Food,5,2019,182.8,9.9,5.4,4.2,1.23
+Food,5,2020,195.2,12.9,6.6,5.8,1.02
+Food,5,2021,227.1,19.0,8.4,10.2,1.14
+Food,5,2022,298.4,23.2,7.8,7.4,1.13
+Food,5,2023,383.8,24.5,6.4,4.6,1.09
+Chemicals and pharma,13,2019,511.4,45.0,8.8,4.9,0.55
+Chemicals and pharma,13,2020,510.8,70.6,13.8,7.0,0.4
+Chemicals and pharma,13,2021,690.5,104.5,15.1,12.3,0.39
+Chemicals and pharma,13,2022,826.0,91.0,11.0,6.2,0.47
+Chemicals and pharma,13,2023,1104.9,125.6,11.4,7.9,0.26
+Other manufacturing,5,2019,116.3,11.8,10.1,4.8,0.57
+Other manufacturing,5,2020,158.2,20.7,13.1,8.5,0.46
+Other manufacturing,5,2021,226.9,29.9,13.2,10.8,0.74
+Other manufacturing,5,2022,229.2,20.7,9.0,5.0,0.57
+Other manufacturing,5,2023,238.7,34.6,14.5,7.5,0.31
+Mineral products,1,2019,13.9,1.5,10.9,115.0,0.03
+Mineral products,1,2020,15.4,2.4,15.6,34.3,0.0
+Mineral products,1,2021,19.8,3.7,18.6,37.0,0.0
+Mineral products,1,2022,27.4,5.6,20.3,62.0,0.0
+Mineral products,1,2023,37.1,5.9,16.0,110.9,0.0
+Cement,10,2019,235.7,12.3,5.2,2.2,0.49
+Cement,10,2020,286.1,21.5,7.5,3.5,0.55
+Cement,10,2021,323.3,48.7,15.1,9.5,0.29
+Cement,10,2022,393.1,53.9,13.7,5.8,0.43
+Cement,10,2023,445.4,58.4,13.1,4.6,0.33
+Motor vehicles and parts,5,2019,285.7,1.9,0.7,4.0,0.45
+Motor vehicles and parts,5,2020,315.3,12.2,3.9,8.0,0.19
+Motor vehicles and parts,5,2021,503.2,22.9,4.5,25.8,0.1
+Motor vehicles and parts,5,2022,478.5,5.5,1.2,2.2,0.15
+Motor vehicles and parts,5,2023,354.8,0.5,0.2,2.2,0.18
+Fuel and energy,12,2019,607.2,146.8,24.2,7.3,0.3
+Fuel and energy,12,2020,587.5,161.9,27.6,8.9,0.24
+Fuel and energy,12,2021,766.9,161.5,21.1,11.7,0.25
+Fuel and energy,12,2022,975.2,195.7,20.1,9.4,0.29
+Fuel and energy,12,2023,1011.0,270.0,26.7,8.1,0.23
+Information and communication,5,2019,116.4,6.2,5.3,2.1,0.25
+Information and communication,5,2020,122.3,8.3,6.8,2.3,0.32
+Information and communication,5,2021,104.0,11.5,11.1,5.0,0.06
+Information and communication,5,2022,124.5,25.7,20.6,10.9,0.18
+Information and communication,5,2023,139.6,38.2,27.4,5.7,0.37
+Petroleum products,9,2019,1848.6,28.7,1.6,3.4,0.38
+Petroleum products,9,2020,1615.0,35.6,2.2,3.6,0.36
+Petroleum products,9,2021,2254.3,107.6,4.8,9.2,0.43
+Petroleum products,9,2022,3804.5,120.7,3.2,5.9,0.48
+Petroleum products,9,2023,4410.4,164.7,3.7,4.4,0.49
+Paper and packaging,1,2019,46.0,0.7,1.5,1.7,0.45
+Paper and packaging,1,2020,50.2,3.8,7.6,2.6,0.46
+Paper and packaging,1,2021,60.7,5.9,9.8,4.5,0.58
+Paper and packaging,1,2022,26.9,8.8,32.7,6.2,0.08
+Paper and packaging,1,2023,0.0,2.9,,3.8,0.12
+Electrical machinery,1,2019,18.1,0.9,5.1,1.5,0.43
+Electrical machinery,1,2020,21.3,0.1,0.4,1.1,0.52
+Electrical machinery,1,2021,30.0,0.8,2.8,1.8,0.45
+Electrical machinery,1,2022,33.8,0.2,0.7,1.5,0.49
+Electrical machinery,1,2023,26.1,0.8,3.2,2.0,0.34
+Other services,3,2019,18.2,0.8,4.4,2.0,0.38
+Other services,3,2020,16.1,-0.6,-3.8,0.8,0.37
+Other services,3,2021,20.7,1.3,6.5,2.4,0.34
+Other services,3,2022,24.5,0.9,3.7,1.8,0.12
+Other services,3,2023,29.6,1.4,4.6,2.1,0.07

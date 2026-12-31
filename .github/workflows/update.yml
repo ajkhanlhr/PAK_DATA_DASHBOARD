@@ -1,0 +1,46 @@
+name: Update data and publish
+on:
+  schedule:
+    - cron: '23 1 * * 2'   # Tuesdays, 6:23 in the morning in Pakistan
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: site
+  cancel-in-progress: false
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Fetch new figures
+        if: github.event_name != 'push'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq poppler-utils
+          pip install -q pandas requests
+          python scripts/refresh.py data
+      - name: Save new figures
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Weekly data update"
+          git push
+      - name: Collect the site
+        run: mkdir _site && cp -r index.html page.js runtime.js d3.min.js theme.css icon.svg manifest.json data _site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v5

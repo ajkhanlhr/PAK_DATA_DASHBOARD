@@ -1,0 +1,25 @@
+area,when,status,text
+Overall,cpi>7 & gdp<5 & months>=3 & deficit<=5,,"Pakistan’s economy is steady but slow. The danger of running out of dollars has eased, the government is borrowing less, and growth is {gdp:.1f}%. But prices are rising {cpi:.1f}% a year, interest takes a large part of every tax rupee, and too little is being invested to create enough jobs."
+Overall,cpi<=7 & gdp<5,,"Pakistan’s economy is calmer on prices but still slow. Inflation is {cpi:.1f}% and growth {gdp:.1f}%. Interest still takes a large part of every tax rupee, and too little is being invested to create enough jobs."
+Overall,gdp>=5,,"Pakistan’s economy is growing at {gdp:.1f}% a year, with inflation at {cpi:.1f}%. The test is whether it can keep this up without running short of dollars, as happened after earlier fast years."
+Overall,,,Pakistan’s economy is growing {gdp:.1f}% a year and prices are rising {cpi:.1f}%. The readings below show where it is under strain.
+Growth,gdp>=5,Good,Growth of {gdp:.1f}% ({gdp.period}) is fast enough to raise living standards.
+Growth,gdp>=3,Watch,Growth of {gdp:.1f}% ({gdp.period}) is only modestly above the rise in population. The average since 2000 is {gdp_avg:.1f}%.
+Growth,gdp<3,Problem,Growth of {gdp:.1f}% ({gdp.period}) is barely above the rise in population.
+Prices,cpi>7,Problem,"Prices rose {cpi:.1f}% in the year to {cpi.period}, above the State Bank’s target of 5 to 7%."
+Prices,cpi>=0,Good,"Prices rose {cpi:.1f}% in the year to {cpi.period}, inside or below the State Bank’s target of 5 to 7%."
+Interest rates,real>=1,Watch,"The policy rate of {policy:.1f}% is {real:.1f} points above inflation. That protects savings and slows price rises, but keeps loans costly."
+Interest rates,real<1,Problem,"The policy rate of {policy:.1f}% is {real:.1f} points from inflation, too close to hold prices down or reward savers."
+Government budget,deficit<=4 & deficit_low_years>=3,Watch,"The deficit was {deficit:.1f}% of GDP in {actual_year}, the lowest in {deficit_low_years:.0f} years. Even so, interest took Rs {int_rev:.0f} of every Rs 100 the government earned."
+Government budget,deficit<=4,Watch,The deficit was {deficit:.1f}% of GDP in {actual_year}. Interest took Rs {int_rev:.0f} of every Rs 100 the government earned.
+Government budget,deficit>4,Problem,The deficit was {deficit:.1f}% of GDP in {actual_year}. Interest took Rs {int_rev:.0f} of every Rs 100 the government earned.
+Tax,fbr_target<100,Watch,Tax collected in {fbr.period} was {fbr_target:.0f}% of the target.
+Tax,fbr_target>=100,Good,Tax collected in {fbr.period} met the target.
+Dollars,months>=3,Good,"State Bank reserves are ${reserves:.1f}bn, up from ${reserves_prev:.1f}bn at {reserves.with}. At the end of {wb_year:.0f} the country’s reserves covered {months:.1f} months of imports. Three is the usual minimum."
+Dollars,months<3,Problem,State Bank reserves are ${reserves:.1f}bn. At the end of {wb_year:.0f} the country’s reserves covered only {months:.1f} months of imports. Three is the usual minimum.
+Trade,imports>exports*1.5,Watch,Imports of goods were ${imports:.1f}bn against exports of ${exports:.1f}bn in {exports.period}. Remittances of ${remit:.1f}bn fill most of the gap.
+Trade,imports<=exports*1.5,Good,Exports of goods were ${exports:.1f}bn and imports ${imports:.1f}bn in {exports.period}.
+Investment,invest<20,Problem,"Only {invest:.1f}% of GDP is invested, against {invest_peak:.1f}% at the peak in {invest_peak_year:.0f}. Without more, growth stays slow."
+Investment,invest>=20,Good,{invest:.1f}% of GDP is invested.
+People,education<4,Problem,"The government spends {education:.1f}% of GDP on education, against the 4 to 6% that UNESCO members agreed on. In {stunt_year:.0f}, {stunt:.0f}% of children under five were stunted."
+People,education>=4,Good,The government spends {education:.1f}% of GDP on education.

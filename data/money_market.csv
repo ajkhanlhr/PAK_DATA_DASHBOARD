@@ -1,0 +1,13 @@
+instrument,kind,rate,as_of
+State Bank floor,State Bank,11.0,2026-12-31
+State Bank policy rate,State Bank,12.0,2026-12-31
+State Bank ceiling,State Bank,13.0,2026-12-31
+"Banks lend to each other, 3 months",KIBOR,12.5,2026-12-31
+"Banks lend to each other, 6 months",KIBOR,12.69,2026-12-31
+"Banks lend to each other, 1 year",KIBOR,13.06,2026-12-31
+"Government borrows, 3 months",Treasury bill,12.47,2026-12-23
+"Government borrows, 6 months",Treasury bill,12.69,2026-12-23
+"Government borrows, 1 year",Treasury bill,12.9,2026-12-23
+"Government borrows, 3 years",Bond,12.61,2026-12-16
+"Government borrows, 5 years",Bond,12.78,2026-12-16
+"Government borrows, 10 years",Bond,12.85,2026-12-16

@@ -1,0 +1,70 @@
+item,group,level,weight,jul_jan_fy24,jul_jan_fy25
+Food,Food,industry,10.69,2.9,-2.7
+"Sugar, bakery products and chocolate",Food,item,3.43,3.8,-14.3
+Cooking oil,Food,item,1.48,22.5,0.0
+Vegetable ghee,Food,item,1.38,-0.6,-2.7
+Wheat and rice milling,Food,item,3.66,-3.4,5.9
+Starch and its products,Food,item,0.27,1.7,0.1
+Tea blended,Food,item,0.48,9.2,-4.3
+Beverages,Beverages,industry,3.84,-0.2,0.2
+Soft drinks and mineral waters,Beverages,item,1.63,-9.4,5.5
+"Juices, syrups and squashes",Beverages,item,2.21,7.1,-3.4
+Tobacco,Tobacco,industry,2.07,-40.5,20.2
+Textiles,Textiles,industry,18.16,-10.4,2.1
+Yarn,Textiles,item,8.88,-15.9,8.7
+Cloth,Textiles,item,7.29,-9.3,0.8
+Jute goods (total),Textiles,item,0.33,-35.5,-19.7
+Terry towels and bath robes,Textiles,item,0.59,13.5,6.4
+Woolen and carpet yarn,Textiles,item,0.05,35.0,-8.3
+Woolen and worsted cloth,Textiles,item,0.09,-15.4,-33.4
+Woolen blankets,Textiles,item,0.91,-7.3,-23.5
+Wearing apparel,Wearing apparel,industry,6.08,1.3,10.4
+Leather products,Leather products,industry,1.23,4.2,0.7
+Upper leather,Leather products,item,0.4,-4.0,-17.0
+Footwear,Leather products,item,0.83,8.6,9.0
+Wood products,Wood products,industry,0.18,12.0,-2.0
+Paper and board,Paper and board,industry,1.63,-4.2,1.4
+Petroleum products,Petroleum products,industry,6.66,6.8,2.5
+Chemicals,Chemicals,industry,6.48,6.1,-3.5
+Chemical products,Chemicals,item,2.55,-3.0,-10.3
+Fertilizers,Chemicals,item,3.93,12.6,0.7
+Pharmaceuticals,Pharmaceuticals,industry,5.15,29.5,2.0
+Tablets,Pharmaceuticals,item,2.73,6.0,1.7
+Liquids/syrups,Pharmaceuticals,item,1.62,61.2,2.8
+Injections,Pharmaceuticals,item,0.47,4.0,-0.6
+Capsules,Pharmaceuticals,item,0.23,2.5,1.9
+Ointments,Pharmaceuticals,item,0.1,-30.6,-7.5
+Rubber products,Rubber products,industry,0.24,1.8,-1.2
+Motor tyres,Rubber products,item,0.24,1.6,-1.6
+Non metallic mineral products,Non metallic mineral products,industry,5.01,0.1,-12.2
+Glass plates and sheets,Non metallic mineral products,item,0.36,0.4,-45.0
+Cement,Non metallic mineral products,item,4.65,0.0,-7.7
+Iron and steel products,Iron and steel products,industry,3.45,-1.1,-12.0
+Billets/ingots,Iron and steel products,item,0.92,0.4,-28.7
+"Steel sheets, strips and coils",Iron and steel products,item,2.52,-1.9,-2.5
+Fabricated metal,Fabricated metal,industry,0.42,-3.8,-18.9
+Metal drums,Fabricated metal,item,0.06,-55.6,23.0
+Safety razor blades and cutlery,Fabricated metal,item,0.36,3.9,-21.6
+Computers and electronics,Computers and electronics,industry,0.03,-19.1,1.1
+Electrical equipment,Electrical equipment,industry,2.05,-9.2,-18.0
+Refrigerators,Electrical equipment,item,0.25,-13.8,-20.9
+Electric transformers,Electrical equipment,item,0.35,-35.8,-29.9
+Deep freezers,Electrical equipment,item,0.17,-10.2,-37.0
+Electric fans,Electrical equipment,item,0.08,-3.4,10.6
+Electric meters,Electrical equipment,item,0.16,3.1,-28.2
+Air conditioners,Electrical equipment,item,0.09,-36.5,16.5
+Electric bulbs,Electrical equipment,item,0.02,6.6,-75.3
+Electric motors (including insulated wire and cable),Electrical equipment,item,0.43,-15.6,-3.1
+Storage batteries,Electrical equipment,item,0.51,13.5,-28.1
+Machinery and equipment,Machinery and equipment,industry,0.39,80.0,-26.8
+Tractors,Machinery and equipment,item,0.34,76.9,-28.2
+Heavy machinery and equipment,Machinery and equipment,item,0.03,-55.6,23.0
+Automobiles,Automobiles,industry,3.1,-46.2,45.7
+Jeeps and cars,Automobiles,item,2.71,-45.4,41.7
+Pickups and vans,Automobiles,item,0.04,-64.3,201.4
+Trucks,Automobiles,item,0.19,-59.5,130.0
+Buses,Automobiles,item,0.15,-44.8,46.2
+Other transport equipment,Other transport equipment,industry,0.69,-13.5,31.1
+Motor cycles,Other transport equipment,item,0.68,-13.8,31.5
+Furniture,Furniture,industry,0.51,31.1,-61.6
+Footballs,Footballs,industry,0.32,-3.0,-11.4

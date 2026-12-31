@@ -1,0 +1,105 @@
+flow,level,group,name,fy23,fy24,jul_feb_fy24,jul_feb_fy25
+Exports,group,Food,Food,4737.3,7088.8,4750.3,4560.7
+Exports,product,Food,Rice,2107.3,3687.4,2357.7,2068.5
+Exports,product,Food,Fish & Fish Preparations,483.7,424.0,269.5,266.5
+Exports,product,Food,Fruits,232.3,309.3,206.1,174.6
+Exports,product,Food,Vegetables/Leguminous Vegetabl,172.1,400.4,277.8,176.4
+Exports,product,Food,Tobacco,77.8,82.7,63.1,130.8
+Exports,product,Food,Wheat,0.0,0.0,0.0,0.0
+Exports,product,Food,Spices,93.4,77.0,53.8,53.0
+Exports,product,Food,"Oil Seeds, Nuts and Kernals",173.6,387.0,363.3,317.5
+Exports,product,Food,Sugar,106.1,20.1,20.1,395.7
+Exports,product,Food,Meat and Meat Preparations,388.1,521.7,343.3,330.9
+Exports,product,Food,All Other Food Items,902.9,1179.4,795.7,646.8
+Exports,group,Textile,Textile,16633.2,16308.8,10892.5,11590.2
+Exports,product,Textile,Raw Cotton,13.4,53.4,52.8,0.1
+Exports,product,Textile,Cotton Yarn,870.2,1050.8,756.4,451.7
+Exports,product,Textile,Cotton Cloth,2154.7,1892.2,1257.1,1276.1
+Exports,product,Textile,Cotton Carded or Combed,1.4,1.5,1.1,0.2
+Exports,product,Textile,Yarn Other than Cotton Yarn,59.7,34.3,25.7,22.2
+Exports,product,Textile,Knitwear,4243.4,4017.9,2721.8,3034.8
+Exports,product,Textile,Bed Wear,2802.0,2794.5,1866.6,2055.3
+Exports,product,Textile,Towels,930.8,957.2,625.5,695.6
+Exports,product,Textile,"Tents,Canvas & Tarpulin",131.0,122.0,80.3,89.3
+Exports,product,Textile,Readymade Garments,3496.1,3470.9,2249.9,2651.3
+Exports,product,Textile,"Art,Silk & Synthetic Textile",389.1,375.6,241.2,243.7
+Exports,product,Textile,Madeup Articles(incl.Other Tex,687.2,686.8,452.1,456.5
+Exports,product,Textile,Other Textile Materials,854.3,851.7,562.2,613.5
+Exports,group,Petroleum,Petroleum,290.5,552.5,303.6,641.7
+Exports,product,Petroleum,Petroleum Crude,82.8,28.0,0.0,101.0
+Exports,product,Petroleum,Petroleum Products,134.7,448.5,258.0,474.1
+Exports,product,Petroleum,Solid Fuel including Naptha,73.0,76.0,45.6,66.7
+Exports,group,Other manufactures,Other manufactures,4040.7,4041.9,2643.6,2740.8
+Exports,product,Other manufactures,"Carpets,Rugs & Mats",78.7,65.3,43.5,83.1
+Exports,product,Other manufactures,Sports Goods,460.7,439.3,283.8,269.8
+Exports,product,Other manufactures,Leather Tanned,173.7,140.8,90.5,89.3
+Exports,product,Other manufactures,Leather Manufactures,627.6,606.2,404.7,421.0
+Exports,product,Other manufactures,Footwear,167.3,166.9,108.1,114.5
+Exports,product,Other manufactures,Surgical Goods & Medical Instr,454.9,457.1,302.1,310.8
+Exports,product,Other manufactures,Cutlery,72.5,65.8,44.2,39.9
+Exports,product,Other manufactures,Onyx Manufactured,4.4,4.6,2.9,3.1
+Exports,product,Other manufactures,Chemical and Pharmaceutical Products,1429.5,1422.9,933.6,962.5
+Exports,product,Other manufactures,Engineering Goods,261.3,279.1,181.6,176.9
+Exports,product,Other manufactures,Gems,11.5,8.0,5.9,6.4
+Exports,product,Other manufactures,Jewellary,15.1,13.3,4.9,11.9
+Exports,product,Other manufactures,Furniture,9.0,8.4,6.0,5.4
+Exports,product,Other manufactures,Molasses,21.6,52.3,22.4,14.2
+Exports,product,Other manufactures,Handicrafts,0.6,0.2,0.2,0.1
+Exports,product,Other manufactures,Cement,206.0,261.6,172.6,207.5
+Exports,product,Other manufactures,Guar and Guar Products,46.3,50.1,36.7,24.2
+Exports,group,All others,All others,2582.9,2699.3,1766.8,1832.0
+Imports,group,Food,Food,7967.9,7111.3,4930.4,4907.4
+Imports,product,Food,Milk and Cream including for Infants,160.0,135.9,94.9,84.3
+Imports,product,Food,Wheat Unmilled,958.4,235.1,184.5,0.0
+Imports,product,Food,Dry Fruits,9.2,20.0,14.4,34.9
+Imports,product,Food,Tea,495.4,687.6,481.8,393.9
+Imports,product,Food,Spices,107.8,157.1,95.8,114.1
+Imports,product,Food,Soyabean Oil,304.4,112.3,97.0,224.8
+Imports,product,Food,Palm Oil,3362.8,2680.6,1780.4,2210.7
+Imports,product,Food,Sugar,5.3,4.0,2.9,2.0
+Imports,product,Food,Pulses,748.0,595.0,441.8,615.7
+Imports,product,Food,All Others Food Items,1816.6,2483.7,1736.9,1227.0
+Imports,group,Machinery,Machinery,4431.1,7405.8,4444.5,5417.8
+Imports,product,Machinery,Power Generating Machinery,356.1,410.2,253.1,351.3
+Imports,product,Machinery,Office Mach. Incl. Data Pros. Equp.,221.2,300.1,209.0,225.1
+Imports,product,Machinery,Textile Machinery,657.8,402.0,273.6,329.6
+Imports,product,Machinery,Construction & Mining Machinery,23.7,52.6,29.1,66.7
+Imports,product,Machinery,Electrical Machinery & Apparatus,1038.8,2730.6,1422.7,1776.2
+Imports,product,Machinery,Telecom,734.1,1896.2,1215.7,1367.6
+Imports,product,Machinery,Agricultural Mach. & Implement,57.5,76.5,50.8,56.8
+Imports,product,Machinery,Other Machinery,1342.0,1537.6,990.5,1244.7
+Imports,group,Transport,Transport,1266.2,1621.3,1022.4,1155.9
+Imports,product,Transport,Road Motor Vehicles,1073.6,1365.9,863.8,1073.5
+Imports,product,Transport,"Aircrafts, Ships and Boats",135.4,202.1,141.1,65.2
+Imports,product,Transport,Others Transport Equipments,57.3,53.2,17.5,17.2
+Imports,group,Petroleum,Petroleum,18881.8,15161.8,9980.4,10304.2
+Imports,product,Petroleum,Petroleum Products,8974.9,5995.0,3991.4,4242.1
+Imports,product,Petroleum,Petroleum Crude,5824.4,5093.5,3370.1,3538.6
+Imports,product,Petroleum,"Natural Gas, Liquified",3909.3,3855.3,2485.5,2391.4
+Imports,product,Petroleum,"Petroleum Gas, Liquified",172.6,215.9,131.4,131.7
+Imports,product,Petroleum,Others,0.7,2.1,2.0,0.3
+Imports,group,Textile,Textile,4564.8,3890.1,2295.7,3679.6
+Imports,product,Textile,Raw Cotton,2430.2,1277.7,668.0,1342.2
+Imports,product,Textile,Synthetic Fibre,570.6,668.5,413.1,439.1
+Imports,product,Textile,Synthetic & Artificial Silk Yarn,595.4,807.5,516.3,649.9
+Imports,product,Textile,Worn Clothing,84.2,94.0,57.4,116.1
+Imports,product,Textile,Other Textile Items,884.4,1042.4,640.9,1132.3
+Imports,group,Chemicals,Chemicals,8254.4,8943.7,6041.1,6129.3
+Imports,product,Chemicals,Fertilizer Manufactured,615.5,642.3,494.7,462.5
+Imports,product,Chemicals,Insecticides,167.4,184.2,128.8,106.6
+Imports,product,Chemicals,Plastic Materials,2196.7,2428.9,1668.4,1758.3
+Imports,product,Chemicals,Medicinal Products,684.1,664.8,446.2,508.7
+Imports,product,Chemicals,Others,4590.8,5023.5,3303.0,3293.2
+Imports,group,Metal,Metal,3449.7,4668.7,3052.2,3359.7
+Imports,product,Metal,Gold,0.0,0.0,0.0,0.0
+Imports,product,Metal,Iron and Steel Scrap,1062.1,1674.7,1113.1,1203.7
+Imports,product,Metal,Iron and Steel,1686.4,2195.1,1455.2,1491.2
+Imports,product,Metal,Aluminium Wrought & Worked,291.0,294.4,190.8,239.4
+Imports,product,Metal,All Other Matals & Artificials,410.2,504.4,293.0,425.4
+Imports,group,Miscellaneous,Miscellaneous,740.7,897.3,599.2,660.3
+Imports,product,Miscellaneous,Rubber Crude Incl. Synth/Reclaim,171.7,207.4,136.3,175.3
+Imports,product,Miscellaneous,Rubber Tyres & Tubes,66.7,85.3,51.1,87.8
+Imports,product,Miscellaneous,Wood & Cork,92.4,122.2,85.0,81.1
+Imports,product,Miscellaneous,Jute,49.5,23.9,17.3,17.3
+Imports,product,Miscellaneous,Paper & Paper Board & Manf.,360.3,458.5,309.5,298.7
+Imports,group,All others,All others,3242.6,4001.4,2521.2,2596.5

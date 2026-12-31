@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PAK_ECO_BD: Pakistan economy dashboard</title>
+<meta name="description" content="Pakistan’s economy in public data: growth, budget, monetary policy, trade, industry and people.">
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b5d3b">
+<link rel="stylesheet" href="theme.css">
+<style>
+.pk{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:grid;gap:var(--cds-gap-lg);font-size:var(--cds-font-size-body)}
+.pk h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.pk h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.pk p{margin:0;line-height:1.5}
+.pk .lead{max-width:72ch}
+.pk .sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.pk b{font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.pk-tabs{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);border-bottom:1px solid var(--color-border-line)}
+.pk-tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 2px;font:inherit;color:var(--color-fg-muted);cursor:pointer}
+.pk-tabs button[aria-selected=true]{color:var(--color-fg);border-bottom-color:var(--color-fg)}
+.pk-tab{display:grid;gap:var(--cds-gap-lg)}
+.pk-tab[hidden]{display:none}
+.pk-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--cds-gap-md)}
+.pk-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--cds-gap-lg);align-items:start}
+.pk-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:grid;gap:var(--cds-gap-sm);align-content:start;min-width:0}
+.pk-big{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);font-weight:400;line-height:1.2;white-space:nowrap}
+.pk-big b{font-weight:400}
+.pk-chart{position:relative;min-width:0}
+.pk-chart svg{display:block;width:100%;overflow:visible}
+.pk-chart text{font-size:var(--cds-font-size-caption);fill:var(--cds-text-secondary);font-family:var(--font-anthropic-sans);font-variant-numeric:tabular-nums}
+.pk-chart text.val{fill:var(--color-fg)}
+.pk-h260{min-height:260px}.pk-h200{min-height:200px}.pk-h420{min-height:360px}
+.pk-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 8px;font-size:var(--cds-font-size-caption);white-space:nowrap;z-index:5}
+.pk-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.pk-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.pk-good{color:var(--color-ok)}.pk-bad{color:var(--color-bad)}
+.pk-find{font:inherit;color:inherit;background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:6px 10px;min-width:0}
+.pk-scroll{overflow:auto;max-height:520px}
+.pk table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.pk th,.pk td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.pk th:nth-child(-n+3),.pk td:nth-child(-n+3){text-align:left}
+table.pk-one th:nth-child(n+2),table.pk-one td:nth-child(n+2),table.pk-sub th:nth-child(3),table.pk-sub td:nth-child(3){text-align:right !important}
+.pk th{position:sticky;top:0;background:var(--color-panel);font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted)}
+.pk .row{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:center;justify-content:space-between}
+@media print{.pk-tab[hidden]{display:grid}.pk-tabs{display:none}.pk-tab+.pk-tab{break-before:page}.pk-scroll{max-height:none}}
+table.pk-items th:nth-child(3),table.pk-items td:nth-child(3),table.pk-ppl th:nth-child(3),table.pk-ppl td:nth-child(3){text-align:right}
+.pk-read{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--cds-gap-md) var(--cds-gap-lg)}
+.pk-read h3{font:inherit;font-weight:var(--cds-font-weight-medium);margin:0 0 2px;display:flex;gap:8px;align-items:baseline}
+.pk-read h3 span{font-size:var(--cds-font-size-caption);font-weight:400;color:var(--color-fg-muted)}
+.pk-read h3 span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--color-fg-muted)}
+.pk-read h3 span[data-s=Good]::before{background:var(--color-ok)}.pk-read h3 span[data-s=Problem]::before{background:var(--color-bad)}
+.pk-read p{color:var(--color-fg)}
+.pk-adv{list-style:none;margin:0;padding:0;display:grid;gap:var(--cds-gap-md)}.pk-adv li{line-height:1.5}.pk-adv li>b,.pk-adv li>a{display:block}.pk-adv li>span{color:var(--color-fg-muted)}
+.pk-src td{white-space:normal !important;text-align:left !important;vertical-align:top}.pk-src th{text-align:left !important}
+@media(max-width:640px){.pk-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pk-kpis .pk-card{padding:12px}.pk-kpis .pk-big{font-size:21px}.pk-tabs{flex-wrap:nowrap;overflow-x:auto;position:sticky;top:0;background:var(--color-bg);z-index:6;-webkit-overflow-scrolling:touch}.pk-tabs button{white-space:nowrap;padding:12px 4px;flex:none}.pk .dash-select{min-height:40px}}
+</style>
+</head>
+<body>
+<main id="dash-root"><div class="pk">
+<header>
+<h1>PAK_ECO_BD: Pakistan economy dashboard</h1>
+<p class="lead">The economy grew <b data-draw="v" data-source="kpis" data-field="value" data-where="id=gdp" data-f=".2f">—</b>% in <span data-draw="fig" data-text="{gdp.period}">—</span>. Prices rose <b data-draw="v" data-source="kpis" data-field="value" data-where="id=cpi" data-f=".1f">—</b>% in the year to <span data-draw="fig" data-text="{cpi.period}">—</span>, and the State Bank's policy rate stands at <b data-draw="v" data-source="kpis" data-field="value" data-where="id=policy" data-f=".0f">—</b>%.</p>
+<p class="sub">Pakistan's fiscal year runs July to June, so FY27 began in July 2026.</p>
+</header>
+<nav class="pk-tabs" role="tablist" aria-label="Sections">
+<button role="tab" data-tab="home" aria-selected="true">Home</button>
+<button role="tab" data-tab="budget" aria-selected="false">Budget (Fiscal Policy)</button>
+<button role="tab" data-tab="monetary" aria-selected="false">Monetary Policy</button>
+<button role="tab" data-tab="sectors" aria-selected="false">Sectors</button>
+<button role="tab" data-tab="industry" aria-selected="false">Industry</button>
+<button role="tab" data-tab="trade" aria-selected="false">Trade</button>
+<button role="tab" data-tab="money" aria-selected="false">Foreign investment</button>
+<button role="tab" data-tab="digital" aria-selected="false">Digital</button>
+<button role="tab" data-tab="people" aria-selected="false">People</button>
+<button role="tab" data-tab="firms" aria-selected="false">Listed companies</button>
+<button role="tab" data-tab="sources" aria-selected="false">Sources</button>
+</nav>
+
+<section class="pk-tab" id="home">
+<div class="pk-card" id="card-reading"><h2>How the economy is doing</h2><p class="lead" data-draw="overall" data-source="homereading">—</p><p class="sub" data-draw="tally" data-source="homereading"></p><div class="pk-read" data-draw="reading" data-source="homereading"></div></div>
+<div class="pk-two">
+<div class="pk-card" id="card-adv0"><h2>What governments can do</h2><ul class="pk-adv" data-draw="advice" data-group="Governments" data-source="homeadvice"></ul></div>
+<div class="pk-card" id="card-adv1"><h2>What companies can do</h2><ul class="pk-adv" data-draw="advice" data-group="Corporate Sector" data-source="homeadvice"></ul></div>
+<div class="pk-card" id="card-adv2"><h2>What teachers and researchers can do</h2><ul class="pk-adv" data-draw="advice" data-group="Educationists and Researchers" data-source="homeadvice"></ul></div>
+<div class="pk-card" id="card-adv3"><h2>What an ordinary household can do</h2><ul class="pk-adv" data-draw="advice" data-group="A Layman" data-source="homeadvice"></ul></div>
+</div>
+<p class="sub">These are my readings of the figures on this dashboard, not official advice or investment advice. The figures inside each sentence come from the data, and a sentence is replaced when the figures no longer support it.</p>
+<div class="pk-kpis">
+<div class="pk-card" id="kpi-gdp" data-embeddable><div class="sub">GDP growth</div><div class="pk-big"><b data-draw="v" data-field="value" data-source="kpis" data-where="id=gdp" data-f=".2f">—</b>%</div><div class="sub"><b data-draw="chg" data-good="up" data-field="change" data-source="kpis" data-where="id=gdp" data-f="+.2f">—</b> from <b data-draw="v" data-field="previous" data-source="kpis" data-where="id=gdp" data-f=".2f">—</b>% a year earlier</div><div class="sub"><span data-draw="fig" data-text="{gdp.period}">—</span></div></div>
+<div class="pk-card" id="kpi-cpi" data-embeddable><div class="sub">Inflation</div><div class="pk-big"><b data-draw="v" data-field="value" data-source="kpis" data-where="id=cpi" data-f=".1f">—</b>%</div><div class="sub"><b data-draw="chg" data-good="down" data-field="change" data-source="kpis" data-where="id=cpi" data-f="+.1f">—</b> from <b data-draw="v" data-field="previous" data-source="kpis" data-where="id=cpi" data-f=".1f">—</b>% a year earlier</div><div class="sub"><span data-draw="fig" data-text="{cpi.period}">—</span></div></div>
+<div class="pk-card" id="kpi-reserves" data-embeddable><div class="sub">State Bank reserves</div><div class="pk-big">$<b data-draw="v" data-field="value" data-source="kpis" data-where="id=reserves" data-f=".1f">—</b>bn</div><div class="sub"><b data-draw="chg" data-good="up" data-field="change" data-source="kpis" data-where="id=reserves" data-f="+.1f">—</b> from $<b data-draw="v" data-field="previous" data-source="kpis" data-where="id=reserves" data-f=".1f">—</b>bn at <span data-draw="fig" data-text="{reserves.with}">—</span></div><div class="sub"><span data-draw="fig" data-text="{reserves.period}">—</span></div></div>
+<div class="pk-card" id="kpi-pkr" data-embeddable><div class="sub">Rupees per dollar</div><div class="pk-big"><b data-draw="v" data-field="value" data-source="kpis" data-where="id=pkr" data-f=".1f">—</b></div><div class="sub"><b data-draw="chg" data-good="down" data-field="change" data-source="kpis" data-where="id=pkr" data-f="+.1f">—</b> from <b data-draw="v" data-field="previous" data-source="kpis" data-where="id=pkr" data-f=".1f">—</b> a year earlier</div><div class="sub"><span data-draw="fig" data-text="{pkr.period}">—</span></div></div>
+<div class="pk-card" id="kpi-remit" data-embeddable><div class="sub">Remittances</div><div class="pk-big">$<b data-draw="v" data-field="value" data-source="kpis" data-where="id=remit" data-f=".1f">—</b>bn</div><div class="sub"><b data-draw="chg" data-good="up" data-field="change" data-source="kpis" data-where="id=remit" data-f="+.1f">—</b> from $<b data-draw="v" data-field="previous" data-source="kpis" data-where="id=remit" data-f=".1f">—</b>bn a year earlier</div><div class="sub"><span data-draw="fig" data-text="{remit.period}">—</span></div></div>
+<div class="pk-card" id="kpi-ca" data-embeddable><div class="sub">Current account, $bn</div><div class="pk-big"><b data-draw="v" data-field="value" data-source="kpis" data-where="id=ca" data-f=".2f">—</b></div><div class="sub"><b data-draw="chg" data-good="up" data-field="change" data-source="kpis" data-where="id=ca" data-f="+.2f">—</b> from <b data-draw="v" data-field="previous" data-source="kpis" data-where="id=ca" data-f=".2f">—</b> a year earlier</div><div class="sub"><span data-draw="fig" data-text="{ca.period}">—</span></div></div>
+<div class="pk-card" id="kpi-fbr" data-embeddable><div class="sub">Tax collected (FBR)</div><div class="pk-big">Rs <b data-draw="v" data-field="value" data-source="kpis" data-where="id=fbr" data-f=",.0f">—</b>bn</div><div class="sub"><b data-draw="chg" data-good="up" data-field="change" data-source="kpis" data-where="id=fbr" data-f="+,.0f">—</b> from Rs <b data-draw="v" data-field="previous" data-source="kpis" data-where="id=fbr" data-f=",.0f">—</b>bn a year earlier</div><div class="sub"><span data-draw="fig" data-text="{fbr.period}">—</span></div></div>
+<div class="pk-card" id="kpi-mcap" data-embeddable><div class="sub">Stock market value</div><div class="pk-big">Rs <b data-draw="v" data-field="value" data-source="kpis" data-where="id=mcap" data-f=".1f">—</b>tn</div><div class="sub"><b data-draw="chg" data-good="up" data-field="change" data-source="kpis" data-where="id=mcap" data-f="+.1f">—</b> from Rs <b data-draw="v" data-field="previous" data-source="kpis" data-where="id=mcap" data-f=".1f">—</b>tn a year earlier</div><div class="sub"><span data-draw="fig" data-text="{mcap.period}">—</span></div></div>
+</div>
+<div class="pk-two">
+<div class="pk-card" id="card-growth" data-embeddable><h2>Economic growth since 1961</h2><p class="sub">Real GDP growth, % a year. World Bank figures, by year ending in June.</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-growth" data-source="growthlong"></div></div>
+<div class="pk-card" id="card-cpi" data-embeddable><h2>Consumer price inflation since 2000</h2><p class="sub">Annual average, %</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-cpi" data-source="macro"></div></div>
+<div class="pk-card" id="card-external" data-embeddable><h2>Remittances against exports and imports</h2><p class="sub">Share of GDP, %. In <b data-draw="v" data-source="facts" data-field="value" data-where="id=last_year" data-f="d">—</b> remittances were worth <b data-draw="v" data-source="facts" data-field="value" data-where="id=remit_pct" data-f=".1f">—</b>% of GDP, and all exports of goods and services <b data-draw="v" data-source="facts" data-field="value" data-where="id=exp_pct" data-f=".1f">—</b>%.</p><div class="pk-leg"><span><i data-c="0"></i>Exports</span><span><i data-c="1"></i>Imports</span><span><i data-c="2"></i>Remittances</span></div><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-external" data-source="macro"></div></div>
+<div class="pk-card" id="card-invest" data-embeddable><h2>Investment</h2><p class="sub">Gross capital formation, share of GDP, %. The latest reading is <b data-draw="v" data-source="facts" data-field="value" data-where="id=inv_last" data-f=".1f">—</b>%, against a peak of <b data-draw="v" data-source="facts" data-field="value" data-where="id=inv_peak" data-f=".1f">—</b>% in <b data-draw="v" data-source="facts" data-field="value" data-where="id=inv_peak_year" data-f="d">—</b>.</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-invest" data-source="macro"></div></div>
+<div class="pk-card" id="card-cpicat" data-embeddable><h2>What is driving prices</h2><p class="sub">Inflation by spending category, <span data-draw="fig" data-text="{cpi.period}">—</span> on a year earlier, %</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-cpicat" data-source="cpicat"></div></div>
+</div>
+<div class="pk-two">
+<div class="pk-card" id="card-neigh" data-embeddable><h2>Inflation next to neighbours</h2><p class="sub">Annual average, %, 2000 to 2024. Source: World Bank inflation database (Ha, Kose and Ohnsorge, 2023).</p><div class="pk-leg"><span><i data-c="0"></i>Pakistan</span><span><i data-c="1"></i>India</span><span><i data-c="2"></i>Bangladesh</span></div><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-neigh" data-source="neighbourcpi"></div></div>
+<div class="pk-card" id="card-neighfx" data-embeddable><h2>Currencies against the US dollar</h2><p class="sub">Units per dollar, 2000 = 100. A rising line is a weaker currency. The file ends in 2017.</p><div class="pk-leg"><span><i data-c="0"></i>Pakistan</span><span><i data-c="1"></i>India</span><span><i data-c="2"></i>Bangladesh</span></div><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-neighfx" data-source="neighbourfx"></div></div>
+</div>
+<div class="pk-card" id="card-indicators"><h2>All headline indicators</h2><div class="pk-scroll"><table data-source="kpis" data-row-key="indicator"><thead><tr><th data-field="indicator">Indicator</th><th data-field="period">Period</th><th data-field="unit">Unit</th><th data-field="value">Value</th><th data-field="previous">Previous</th><th data-field="compared_with">Compared with</th></tr></thead><tbody data-draw="t-kpis"></tbody></table></div></div>
+<div class="pk-card" id="card-imf"><h2>What the IMF expects</h2><p class="sub">% a year, except the current account, which is % of GDP. Years end in June.</p><div class="pk-scroll"><table class="pk-one" data-source="imf" data-row-key="year"><thead><tr><th data-field="year">Year</th><th data-field="growth">Growth</th><th data-field="inflation">Inflation</th><th data-field="current_account">Current account</th><th data-field="unemployment">Unemployment</th></tr></thead><tbody data-draw="t-imf"></tbody></table></div></div>
+</section>
+
+<section class="pk-tab" id="budget" hidden>
+<p class="lead">In the <span data-draw="fig" data-text="{plan_year}">—</span> federal budget, interest takes Rs <b data-draw="fig" data-text="{int_share:.0f}">—</b> of every Rs 100, defence Rs <b data-draw="fig" data-text="{def_share:.0f}">—</b> and development Rs <b data-draw="fig" data-text="{dev_share:.0f}">—</b>. In <span data-draw="fig" data-text="{old_year}">—</span> defence took Rs <b data-draw="fig" data-text="{def_share_old:.0f}">—</b> and development Rs <b data-draw="fig" data-text="{dev_share_old:.0f}">—</b>.</p>
+<p class="sub">Two different things are shown. Allocations are what the federal government planned each June. Actual spending is what the federal and provincial governments together really spent.</p>
+<div class="pk-kpis">
+<div class="pk-card" id="kpi-btot"><div class="sub">Federal budget, <span data-draw="fig" data-text="{plan_year}">—</span></div><div class="pk-big">Rs <b data-draw="fig" data-text="{plan_total:,.0f}">—</b>bn</div><div class="sub"><b data-draw="fig" data-text="{plan_growth:+.0f}">—</b>% on the year before</div></div>
+<div class="pk-card" id="kpi-btax"><div class="sub">Tax target, <span data-draw="fig" data-text="{plan_year}">—</span></div><div class="pk-big">Rs <b data-draw="fig" data-text="{tax_target:,.0f}">—</b>bn</div><div class="sub"><b data-draw="fig" data-text="{tax_jump:+.0f}">—</b>% on what was collected in <span data-draw="fig" data-text="{actual_year}">—</span></div></div>
+<div class="pk-card" id="kpi-bdef"><div class="sub">Deficit, <span data-draw="fig" data-text="{actual_year}">—</span></div><div class="pk-big"><b data-draw="fig" data-text="{deficit:.1f}">—</b>%</div><div class="sub">of GDP, all governments together</div></div>
+<div class="pk-card" id="kpi-bdebt"><div class="sub">Central government debt</div><div class="pk-big">Rs <b data-draw="fig" data-text="{debt:.1f}">—</b>tn</div><div class="sub"><span data-draw="fig" data-text="{debt.period}">—</span>, up from Rs <b data-draw="fig" data-text="{debt_prev:.1f}">—</b>tn a year earlier</div></div>
+</div>
+<div class="pk-card" id="card-bcomp"><div class="row"><h2>Compare two budgets</h2><span class="row"><select class="dash-select" data-draw="yearpick" data-which="a" data-source="budgetplan" aria-label="First year"></select><select class="dash-select" data-draw="yearpick" data-which="b" data-source="budgetplan" aria-label="Second year"></select></span></div><p class="sub">Rs billion, as planned in June. The last column takes out the rise in prices between the two years. Totals before FY21 include repaying foreign loans, so shares then are not fully comparable.</p><div class="pk-scroll"><table class="pk-one"><thead><tr><th>Item</th><th data-draw="yearhead" data-which="a"></th><th data-draw="yearhead" data-which="b"></th><th>Share, first year, %</th><th>Share, second year, %</th><th>Change after inflation, %</th></tr></thead><tbody data-draw="t-bcomp" data-source="budgetplan"></tbody></table></div></div>
+<div class="pk-two">
+<div class="pk-card" id="card-bnow" data-embeddable><h2>Where the latest budget goes</h2><p class="sub">Rs out of every Rs 100 in the latest federal budget</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-bnow" data-source="budgetnow"></div></div>
+<div class="pk-card" id="card-bshare" data-embeddable><h2>What the budget is spent on, year by year</h2><p class="sub">% of the federal budget as planned. Interest is missing before FY07 and in FY08, where I found no figure I could check.</p><div class="pk-leg"><span><i data-c="0"></i>Interest</span><span><i data-c="1"></i>Defence</span><span><i data-c="2"></i>Development</span></div><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-bshare" data-source="budgetshare"></div></div>
+<div class="pk-card" id="card-btax" data-embeddable><h2>Tax: target and result</h2><p class="sub">Rs billion, taxes collected by the Federal Board of Revenue. The target is the one set each June.</p><div class="pk-leg"><span><i data-c="0"></i>Target</span><span><i data-c="1"></i>Collected</span></div><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-btax" data-source="budgetshare"></div></div>
+<div class="pk-card" id="card-bgdp" data-embeddable><h2>What governments earn and spend</h2><p class="sub">% of GDP, federal and provincial together, actual</p><div class="pk-leg"><span><i data-c="0"></i>Revenue</span><span><i data-c="1"></i>Spending</span></div><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-bgdp" data-source="fiscalgdp"></div></div>
+<div class="pk-card" id="card-bdefy" data-embeddable><h2>Budget deficit by year</h2><p class="sub">% of GDP, actual. A longer bar means more borrowing.</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-bdefy" data-source="fiscalgdp"></div></div>
+<div class="pk-card" id="card-bint" data-embeddable><h2>Interest out of every Rs 100 earned</h2><p class="sub">Rs of interest for every Rs 100 of government revenue, actual</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-bint" data-source="fiscalgdp"></div></div>
+<div class="pk-card" id="card-bsoc" data-embeddable><h2>Education, health and defence</h2><p class="sub">Government spending, % of GDP. Source: World Bank.</p><div class="pk-leg"><span><i data-c="0"></i>Education</span><span><i data-c="1"></i>Health</span><span><i data-c="2"></i>Defence</span></div><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-bsoc" data-source="moneyyearly"></div></div>
+<div class="pk-card" id="card-debt" data-embeddable><h2>Central government debt</h2><p class="sub">Rs billion, end of February 2025. IMF loans are not included.</p><div class="pk-chart pk-h200 dash-skeleton" data-draw="c-debt" data-source="debt"></div></div>
+<div class="pk-card" id="card-extusd" data-embeddable><h2>Foreign debt in dollars</h2><p class="sub">$ billion, public and private, end of June, 1995 to 2018. State Bank widened what it counts in 2010.</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-extusd" data-source="externaldebt"></div></div>
+<div class="pk-card" id="card-ds" data-embeddable><h2>Foreign debt payments</h2><p class="sub">Principal and interest, July to December 2024, $ million. Short-term principal is left out.</p><div class="pk-chart pk-h200 dash-skeleton" data-draw="c-ds" data-source="debtservice"></div></div>
+</div>
+<div class="pk-card" id="card-bplan"><h2>Every federal budget since FY02</h2><p class="sub">Rs billion, as planned in June. Blank where I found no figure I could check. Until FY20 the whole budget and running costs also include repaying foreign loans, so compare those two columns with care. Defence leaves out military pensions, which are under pensions.</p><div class="pk-scroll"><table class="pk-one" data-source="budgetplan" data-row-key="year"><thead><tr><th data-field="year">Year</th><th data-field="total">Whole budget</th><th data-field="running">Running costs</th><th data-field="interest">Interest</th><th data-field="defence">Defence</th><th data-field="pensions">Pensions</th><th data-field="subsidies">Subsidies</th><th data-field="grants">Grants</th><th data-field="civil_government">Civil government</th><th data-field="development">Development</th><th data-field="tax_target">Tax target</th><th data-field="provinces_share">Provinces’ share of taxes</th></tr></thead><tbody data-draw="t-bplan"></tbody></table></div></div>
+<div class="pk-card" id="card-bact"><h2>What was actually spent since FY01</h2><p class="sub">Rs billion, federal and provincial governments together</p><div class="pk-scroll"><table class="pk-one" data-source="budgetactual" data-row-key="year"><thead><tr><th data-field="year">Year</th><th data-field="revenue">Revenue</th><th data-field="tax_revenue">Of which tax</th><th data-field="spending">Spending</th><th data-field="interest">Interest</th><th data-field="defence">Defence</th><th data-field="development">Development</th><th data-field="balance">Deficit</th></tr></thead><tbody data-draw="t-bact"></tbody></table></div></div>
+</section>
+
+<section class="pk-tab" id="monetary" hidden>
+<p class="lead">The State Bank’s policy rate is <b data-draw="fig" data-text="{policy:.1f}">—</b>%, last changed on <span data-draw="fig" data-text="{rate_changed}">—</span>. That is <b data-draw="fig" data-text="{real:.1f}">—</b> points above inflation. The bank aims for inflation of 5 to 7%, and it is now <b data-draw="fig" data-text="{cpi:.1f}">—</b>%.</p>
+<div class="pk-kpis">
+<div class="pk-card" id="kpi-mrate"><div class="sub">Policy rate</div><div class="pk-big"><b data-draw="fig" data-text="{policy:.1f}">—</b>%</div><div class="sub">Peak <b data-draw="fig" data-text="{rate_peak:.0f}">—</b>% in <span data-draw="fig" data-text="{rate_peak_month}">—</span></div></div>
+<div class="pk-card" id="kpi-mreal"><div class="sub">Rate above inflation</div><div class="pk-big"><b data-draw="fig" data-text="{real:.1f}">—</b> points</div><div class="sub">Policy rate less inflation</div></div>
+<div class="pk-card" id="kpi-mm2"><div class="sub">Money supply growth</div><div class="pk-big"><b data-draw="fig" data-text="{m2:.1f}">—</b>%</div><div class="sub"><span data-draw="fig" data-text="{m2.period}">—</span>, on a year earlier</div></div>
+<div class="pk-card" id="kpi-mcred"><div class="sub">Private borrowing growth</div><div class="pk-big"><b data-draw="fig" data-text="{credit:.1f}">—</b>%</div><div class="sub"><span data-draw="fig" data-text="{credit.period}">—</span>, on a year earlier</div></div>
+</div>
+<div class="pk-two">
+<div class="pk-card" id="card-rates" data-embeddable><h2>Interest rates</h2><p class="sub">%. State Bank rate from 1970. One-year KIBOR, the rate between banks, runs from 2010 to October 2024.</p><div class="pk-leg"><span><i data-c="0"></i>Policy rate</span><span><i data-c="1"></i>One-year KIBOR</span></div><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-rates" data-source="monthly"></div></div>
+<div class="pk-card" id="card-inflm" data-embeddable><h2>Monthly inflation since 1971</h2><p class="sub">Consumer prices on a year earlier, %</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-inflm" data-source="monthly"></div></div>
+<div class="pk-card" id="card-mreal" data-embeddable><h2>Policy rate less inflation</h2><p class="sub">Points, monthly since 2000. Below zero, prices rose faster than the policy rate.</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-mreal" data-source="realrate"></div></div>
+<div class="pk-card" id="card-mmkt" data-embeddable><h2>What borrowing costs now</h2><p class="sub">% a year, latest reading. Rates between banks are KIBOR offer rates. Source: State Bank.</p><div class="pk-chart pk-h420 dash-skeleton" data-draw="c-mmkt" data-source="moneymarket"></div></div>
+<div class="pk-card" id="card-mm2" data-embeddable><h2>Growth of the money supply</h2><p class="sub">% a year. The 2006 spike looks like a change in how the series was compiled, not a real surge. Source: World Bank.</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-mm2" data-source="moneyyearly"></div></div>
+<div class="pk-card" id="card-mdepth" data-embeddable><h2>Who gets the credit</h2><p class="sub">% of GDP. The money supply, and bank credit to the government and to private business.</p><div class="pk-leg"><span><i data-c="0"></i>Money supply</span><span><i data-c="1"></i>Government</span><span><i data-c="2"></i>Private business</span></div><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-mdepth" data-source="moneyyearly"></div></div>
+<div class="pk-card" id="card-mmargin" data-embeddable><h2>What banks charge and what they pay</h2><p class="sub">%, average, monthly. Source: State Bank.</p><div class="pk-leg"><span><i data-c="0"></i>Loans</span><span><i data-c="1"></i>Deposits</span></div><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-mmargin" data-source="bankmargin"></div></div>
+<div class="pk-card" id="card-mnpl" data-embeddable><h2>Loans gone bad</h2><p class="sub">% of all bank loans</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-mnpl" data-source="moneyyearly"></div></div>
+<div class="pk-card" id="card-mres" data-embeddable><h2>Reserves in months of imports</h2><p class="sub">Three months is the usual minimum</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-mres" data-source="moneyyearly"></div></div>
+<div class="pk-card" id="card-pkr" data-embeddable><h2>Rupees per US dollar</h2><p class="sub">Monthly average, 1970 to February 2025. The latest rate is on the Home tab.</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-pkr" data-source="monthly"></div></div>
+<div class="pk-card" id="card-reer" data-embeddable><h2>Real exchange rate</h2><p class="sub">Index, 2010 = 100, to January 2025. Higher means Pakistani goods cost more next to those of its trading partners.</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-reer" data-source="monthly"></div></div>
+<div class="pk-card" id="card-loans" data-embeddable><h2>Bank loans to private business</h2><p class="sub">Rs billion outstanding, end of February 2025</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-loans" data-source="loans"></div></div>
+<div class="pk-card" id="card-dep" data-embeddable><h2>Who holds bank deposits</h2><p class="sub">Rs billion, end of February 2025</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-dep" data-source="deposits"></div></div>
+</div>
+<div class="pk-two">
+<div class="pk-card" id="card-mdec"><h2>Policy rate decisions</h2><p class="sub">Each meeting since June 2024</p><div class="pk-scroll"><table class="pk-one" data-source="ratedecisions" data-row-key="date"><thead><tr><th data-field="date">Date</th><th data-field="rate">Policy rate, %</th></tr></thead><tbody data-draw="t-mdec"></tbody></table></div></div>
+<div class="pk-card" id="card-rates2"><h2>Bank lending and deposit rates</h2><p class="sub">Weighted average on outstanding balances, February 2025, %. Lending leaves out interest-free loans and both leave out lending between banks.</p><div class="pk-scroll"><table class="pk-one" data-source="bankrates" data-row-key="lender"><thead><tr><th data-field="lender">Lender</th><th data-field="lending">Lending rate</th><th data-field="deposit">Deposit rate</th></tr></thead><tbody data-draw="t-rates2"></tbody></table></div></div>
+</div>
+</section>
+
+<section class="pk-tab" id="sectors" hidden>
+<p class="lead">In the latest quarter the fastest-growing part of the economy was <b data-draw="t" data-source="facts" data-field="name" data-where="id=fast">—</b> (<b data-draw="v" data-source="facts" data-field="value" data-where="id=fast" data-f="+.1f">—</b>%) and the weakest was <b data-draw="t" data-source="facts" data-field="name" data-where="id=slow">—</b> (<b data-draw="v" data-source="facts" data-field="value" data-where="id=slow" data-f="+.1f">—</b>%), against a year earlier.</p>
+<div class="pk-two">
+<div class="pk-card" id="card-quarterly" data-embeddable><h2>Quarterly growth by sector</h2><p class="sub">% on the same quarter a year earlier. The gap is FY26 Q4, which I have not found published by sector. The quarters come from three releases, so small breaks between them can be revisions.</p><div class="pk-leg"><span><i data-c="0"></i>Agriculture</span><span><i data-c="1"></i>Industry</span><span><i data-c="2"></i>Services</span></div><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-quarter" data-source="quarterly"></div></div>
+<div class="pk-card" id="card-shares" data-embeddable><h2>Share of the economy</h2><p class="sub">Value added as % of GDP. Shares do not add to 100 because net taxes are left out.</p><div class="pk-leg"><span><i data-c="0"></i>Agriculture</span><span><i data-c="1"></i>Industry</span><span><i data-c="2"></i>Services</span></div><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-shares" data-source="macro"></div></div>
+</div>
+<div class="pk-card" id="card-sub" data-embeddable><h2>Growth inside each sector, July to September 2026</h2><p class="sub">% on a year earlier</p><div class="pk-chart pk-h420 dash-skeleton" data-draw="c-sub" data-source="subsector"></div></div>
+<div class="pk-card" id="card-subtable"><h2>Last four published quarters</h2><p class="sub">% on a year earlier. FY26 Q4 is not included.</p><div class="pk-scroll"><table class="pk-sub" data-source="subsector" data-row-key="subsector"><thead><tr><th data-field="subsector">Part of the economy</th><th data-field="sector">Sector</th><th data-field="q1_fy26">FY26 Q1</th><th data-field="q2_fy26">FY26 Q2</th><th data-field="q3_fy26">FY26 Q3</th><th data-field="q1_fy27">FY27 Q1</th></tr></thead><tbody data-draw="t-sub"></tbody></table></div></div>
+<div class="pk-two">
+<div class="pk-card" id="card-coal" data-embeddable><h2>Coal: output and imports</h2><p class="sub">Million tonnes a year, 2000 to 2022. Source: Asian Development Bank.</p><div class="pk-leg"><span><i data-c="0"></i>Produced in Pakistan</span><span><i data-c="1"></i>Imported</span></div><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-coal" data-source="energy"></div></div>
+<div class="pk-card" id="card-gas" data-embeddable><h2>Natural gas output</h2><p class="sub">Billion cubic metres a year, 2000 to 2022</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-gas" data-source="energy"></div></div>
+<div class="pk-card" id="card-power" data-embeddable><h2>Electricity generated</h2><p class="sub">Terawatt-hours a year, 2000 to 2021</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-power" data-source="energy"></div></div>
+</div>
+<div class="pk-card" id="card-sizet"><h2>Sector size and growth</h2><p class="sub">Growth is the yearly average after inflation, FY00 to FY22. Source: Asian Development Bank Key Indicators 2023. Jobs by sector are on the People tab.</p><div class="pk-scroll"><table class="pk-one" data-source="sectorsize" data-row-key="sector"><thead><tr><th data-field="sector">Sector</th><th data-field="output_rs_bn">Output FY22, Rs bn</th><th data-field="share_2022">Share FY22, %</th><th data-field="share_2000">Share FY00, %</th><th data-field="growth_2000_2022">Yearly growth, %</th></tr></thead><tbody data-draw="t-size"></tbody></table></div></div>
+</section>
+
+<section class="pk-tab" id="industry" hidden>
+<p class="lead">In July to October 2026, <b data-draw="t" data-source="facts" data-field="name" data-where="id=lsm_top">—</b> added the most to large-scale manufacturing and <b data-draw="t" data-source="facts" data-field="name" data-where="id=lsm_low">—</b> took the most away. Among listed firms in 2023, <b data-draw="t" data-source="facts" data-field="name" data-where="id=mar_top">—</b> kept the most profit from each rupee of sales (<b data-draw="v" data-source="facts" data-field="value" data-where="id=mar_top" data-f=".0f">—</b>%) and <b data-draw="t" data-source="facts" data-field="name" data-where="id=mar_low">—</b> the least (<b data-draw="v" data-source="facts" data-field="value" data-where="id=mar_low" data-f=".1f">—</b>%).</p>
+<div class="pk-two">
+<div class="pk-card" id="card-lsm" data-embeddable><h2>What moved large-scale manufacturing</h2><p class="sub">Percentage points added to output growth, July to October 2026. Only industries named in the press report are shown.</p><div class="pk-chart pk-h420 dash-skeleton" data-draw="c-lsm" data-source="lsm"></div></div>
+<div class="pk-card" id="card-factory" data-embeddable><h2>Bank loans to factories</h2><p class="sub">Rs billion outstanding, end of February 2025</p><div class="pk-chart pk-h420 dash-skeleton" data-draw="c-factory" data-source="factory"></div></div>
+</div>
+<div class="pk-two">
+<div class="pk-card" id="card-margin" data-embeddable><h2>Profit margin by industry</h2><p class="sub">Profit after tax as % of sales, listed firms, 2023</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-margin" data-source="accounts2023"></div></div>
+<div class="pk-card" id="card-margint" data-embeddable><h2>Margins over time, all listed firms covered</h2><p class="sub">Profit after tax as % of sales</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-margint" data-source="accounts"></div></div>
+</div>
+<div class="pk-card" id="card-accounts"><h2>Health of each industry, 2023</h2><p class="sub">State Bank analysis of listed non-financial firms. It has no April to June quarter, so each year is the sum of the other three. Interest cover is operating profit over interest cost. Petroleum products includes fuel retailers, refiners and some producers, as the State Bank groups them.</p><div class="pk-scroll"><table class="pk-one" data-source="accounts2023" data-row-key="sector"><thead><tr><th data-field="sector">Industry</th><th data-field="firms">Firms</th><th data-field="sales_rs_bn">Sales, Rs bn</th><th data-field="profit_rs_bn">Profit, Rs bn</th><th data-field="margin_pct">Margin, %</th><th data-field="interest_cover">Interest cover, times</th><th data-field="debt_to_equity">Debt to equity</th></tr></thead><tbody data-draw="t-accounts"></tbody></table></div></div>
+<div class="pk-card" id="card-items"><h2>Factory output by item</h2><p class="sub">Change on a year earlier, %, for July to January. Weight is the item’s share of the whole manufacturing index. Older than the chart above, but far more detailed.</p><div class="pk-scroll"><table class="pk-items" data-source="factoryitems" data-row-key="item"><thead><tr><th data-field="item">Item</th><th data-field="group">Industry</th><th data-field="weight">Weight, %</th><th data-field="jul_jan_fy25">FY25 (Jul 2024 to Jan 2025), %</th><th data-field="jul_jan_fy24">FY24 (Jul 2023 to Jan 2024), %</th></tr></thead><tbody data-draw="t-items"></tbody></table></div></div>
+<div class="pk-two">
+<div class="pk-card" id="card-survey" data-embeddable><h2>What firms say about doing business</h2><p class="sub">% of firms, 2022. Hover for 2013. Source: World Bank Enterprise Surveys.</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-survey" data-source="firmsurvey"></div></div>
+</div>
+<div class="pk-two">
+<div class="pk-card" id="card-wfac" data-embeddable><h2>Factory output growth by year</h2><p class="sub">%, all manufacturing, after inflation. Source: World Bank.</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-wfac" data-source="worldmore"></div></div>
+</div>
+</section>
+
+<section class="pk-tab" id="trade" hidden>
+<p class="lead">Textile exports reached $<b data-draw="v" data-source="facts" data-field="value" data-where="id=tex_total" data-f=".2f">—</b>bn in July to November 2026, a change of <b data-draw="v" data-source="facts" data-field="value" data-where="id=tex_growth" data-f="+.0f">—</b>% on a year earlier. Biggest buyer of Pakistani goods in FY24: <b data-draw="t" data-source="facts" data-field="name" data-where="id=buyer">—</b> ($<b data-draw="v" data-source="facts" data-field="value" data-where="id=buyer" data-f=".1f">—</b>bn). Biggest supplier: <b data-draw="t" data-source="facts" data-field="name" data-where="id=supplier">—</b> ($<b data-draw="v" data-source="facts" data-field="value" data-where="id=supplier" data-f=".1f">—</b>bn).</p>
+<div class="pk-two">
+<div class="pk-card" id="card-topexp" data-embeddable><h2>Largest goods exports</h2><p class="sub">July to September 2026, $ million</p><div class="pk-chart pk-h420 dash-skeleton" data-draw="c-topexp" data-source="topexp"></div></div>
+<div class="pk-card" id="card-tmonth" data-embeddable><h2>Exports and imports of goods</h2><p class="sub">$ million a month, to February 2025</p><div class="pk-leg"><span><i data-c="0"></i>Exports</span><span><i data-c="1"></i>Imports</span></div><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-tmonth" data-source="trademonth"></div></div>
+</div>
+<div class="pk-two">
+<div class="pk-card" id="card-buyers" data-embeddable><h2>Where exports go</h2><p class="sub">Ten largest markets, FY24, $ million</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-buyers" data-source="countries"></div></div>
+<div class="pk-card" id="card-suppliers" data-embeddable><h2>Where imports come from</h2><p class="sub">Ten largest suppliers, FY24, $ million</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-suppliers" data-source="countries"></div></div>
+</div>
+<div class="pk-two">
+<div class="pk-card" id="card-expgroups" data-embeddable><h2>Exports by group</h2><p class="sub">FY24, $ million</p><div class="pk-chart pk-h200 dash-skeleton" data-draw="c-expgroups" data-source="products"></div></div>
+<div class="pk-card" id="card-impgroups" data-embeddable><h2>Imports by group</h2><p class="sub">FY24, $ million</p><div class="pk-chart pk-h200 dash-skeleton" data-draw="c-impgroups" data-source="products"></div></div>
+</div>
+<div class="pk-two">
+<div class="pk-card" id="card-textile"><h2>Textile exports by product</h2><p class="sub">July to November, $ million</p><div class="pk-scroll"><table class="pk-one" data-source="textile" data-row-key="product"><thead><tr><th data-field="product">Product</th><th data-field="fy27_usd_m">FY27</th><th data-field="fy26_usd_m">FY26</th><th data-field="growth">Growth, %</th></tr></thead><tbody data-draw="t-textile"></tbody></table></div></div>
+<div class="pk-card" id="card-countries"><h2>Trade by country, FY24</h2><p class="sub">$ million</p><div class="pk-scroll"><table class="pk-one" data-source="countries" data-row-key="country"><thead><tr><th data-field="country">Country</th><th data-field="exports_fy24">Exports</th><th data-field="imports_fy24">Imports</th><th data-field="balance_fy24">Balance</th></tr></thead><tbody data-draw="t-countries"></tbody></table></div></div>
+</div>
+<div class="pk-two">
+<div class="pk-card" id="card-pexp" data-embeddable><h2>Share of exports by market, 1957 to 2019</h2><p class="sub">% of goods exports. Figures before 1972 include what is now Bangladesh. Source: IMF Direction of Trade.</p><div class="pk-leg"><span><i data-c="0"></i>United States</span><span><i data-c="1"></i>China</span><span><i data-c="2"></i>United Arab Emirates</span></div><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-pexp" data-source="partners"></div></div>
+<div class="pk-card" id="card-pimp" data-embeddable><h2>Share of imports by supplier, 1957 to 2019</h2><p class="sub">% of goods imports. Figures before 1972 include what is now Bangladesh. Source: IMF Direction of Trade.</p><div class="pk-leg"><span><i data-c="0"></i>United States</span><span><i data-c="1"></i>China</span><span><i data-c="2"></i>United Arab Emirates</span></div><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-pimp" data-source="partners"></div></div>
+<div class="pk-card" id="card-oldexp" data-embeddable><h2>What Pakistan exported in 2001</h2><p class="sub">$ million. Hover for 1995. Covers about 90% of reported exports. Source: BACI, CEPII (Gaulier and Zignago, 2010).</p><div class="pk-chart pk-h420 dash-skeleton" data-draw="c-oldexp" data-source="oldtrade"></div></div>
+<div class="pk-card" id="card-world" data-embeddable><h2>World prices that matter to Pakistan</h2><p class="sub">2010 average = 100, monthly to April 2025. Pakistan buys oil and palm oil, and its mills use cotton. Source: World Bank.</p><div class="pk-leg"><span><i data-c="0"></i>Crude oil</span><span><i data-c="1"></i>Palm oil</span><span><i data-c="2"></i>Cotton</span></div><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-world" data-source="commodityindex"></div></div>
+</div>
+<div class="pk-card" id="card-bop"><h2>Money in and out of the country</h2><p class="sub">$ million. Minus means money leaving. Source: State Bank balance of payments.</p><div class="pk-scroll"><table class="pk-one" data-source="bop" data-row-key="item"><thead><tr><th data-field="item">Item</th><th data-field="fy23">FY23</th><th data-field="fy24">FY24</th><th data-field="jul_feb_fy24">Jul to Feb FY24</th><th data-field="jul_feb_fy25">Jul to Feb FY25</th></tr></thead><tbody data-draw="t-bop"></tbody></table></div></div>
+<div class="pk-card" id="card-services"><h2>Trade in services</h2><p class="sub">July 2024 to February 2025, $ million. Source: State Bank.</p><div class="pk-scroll"><table class="pk-one" data-source="services" data-row-key="service"><thead><tr><th data-field="service">Service</th><th data-field="exports">Exports</th><th data-field="imports">Imports</th><th data-field="balance">Balance</th></tr></thead><tbody data-draw="t-services"></tbody></table></div></div>
+<div class="pk-two">
+<div class="pk-card" id="card-wca" data-embeddable><h2>Current account by year</h2><p class="sub">$ billion. Below zero, more money left Pakistan than came in. Source: World Bank.</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-wca" data-source="worldmore"></div></div>
+</div>
+</section>
+
+<section class="pk-tab" id="money" hidden>
+<p class="lead">Foreign companies put $<b data-draw="fig" data-text="{fdi:.1f}">—</b>bn into Pakistan in <span data-draw="fig" data-text="{fdi.period}">—</span>, against $<b data-draw="fig" data-text="{fdi_prev:.1f}">—</b>bn a year earlier. In <span data-draw="fig" data-text="{wb_year_t}">—</span> foreign direct investment was <b data-draw="fig" data-text="{fdi_gdp:.1f}">—</b>% of GDP.</p>
+<div class="pk-two">
+<div class="pk-card" id="card-fdis" data-embeddable><h2>Foreign direct investment by sector</h2><p class="sub">Net inflow, July 2024 to February 2025, $ million. Ten largest.</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-fdis" data-source="fdisector"></div></div>
+</div>
+<div class="pk-two">
+<div class="pk-card" id="card-pbc" data-embeddable><h2>Profits sent abroad, by country</h2><p class="sub">July 2024 to February 2025, $ million. Twelve largest.</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-pbc" data-source="profitcountry"></div></div>
+<div class="pk-card" id="card-pbs" data-embeddable><h2>Profits sent abroad, by sector</h2><p class="sub">July 2024 to February 2025, $ million. Twelve largest.</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-pbs" data-source="profitsector"></div></div>
+<div class="pk-card" id="card-adb" data-embeddable><h2>ADB-financed contracts in Pakistan</h2><p class="sub">Value by the contractor’s country, 2014 to 2023, $ million. Ten largest. Budget support loans are left out.</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-adb" data-source="adb"></div></div>
+</div>
+<div class="pk-two">
+<div class="pk-card" id="card-wfdi" data-embeddable><h2>Foreign direct investment since 1990</h2><p class="sub">$ billion a year, net. Source: World Bank.</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-wfdi" data-source="worldmore"></div></div>
+<div class="pk-card" id="card-wshares" data-embeddable><h2>Foreign money in Pakistani shares</h2><p class="sub">$ billion a year, net. Below zero, foreigners sold more than they bought. Source: World Bank.</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-wshares" data-source="worldmore"></div></div>
+</div>
+</section>
+
+<section class="pk-tab" id="digital" hidden>
+<p class="lead">In <span data-draw="fig" data-text="{net_year}">—</span>, <b data-draw="fig" data-text="{net:.0f}">—</b>% of people used the internet. Pakistan earned $<b data-draw="fig" data-text="{it:.1f}">—</b>bn from computer, communication and information services in <span data-draw="fig" data-text="{wb_year_t}">—</span>.</p>
+<div class="pk-two">
+<div class="pk-card" id="card-ebank" data-embeddable><h2>Electronic payments</h2><p class="sub">Million transactions a year, FY06 to FY18. Newer figures are in the State Bank’s payment reports.</p><div class="pk-leg"><span><i data-c="0"></i>Cash machines</span><span><i data-c="1"></i>Card machines in shops</span><span><i data-c="2"></i>Mobile phones</span></div><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-ebank" data-source="ebanking"></div></div>
+<div class="pk-card" id="card-eusers" data-embeddable><h2>Online banking users</h2><p class="sub">Million, at the end of June, FY06 to FY18</p><div class="pk-leg"><span><i data-c="0"></i>Internet banking</span><span><i data-c="1"></i>Mobile banking</span></div><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-eusers" data-source="ebanking"></div></div>
+</div>
+<div class="pk-two">
+<div class="pk-card" id="card-wnet" data-embeddable><h2>People using the internet</h2><p class="sub">% of the population. Source: World Bank.</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-wnet" data-source="worldmore"></div></div>
+<div class="pk-card" id="card-wmob" data-embeddable><h2>Mobile phone subscriptions</h2><p class="sub">For every 100 people. Source: World Bank.</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-wmob" data-source="worldmore"></div></div>
+<div class="pk-card" id="card-wit" data-embeddable><h2>Earnings from computer and information services</h2><p class="sub">$ billion a year, including telecoms. Source: World Bank.</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-wit" data-source="worldmore"></div></div>
+</div>
+</section>
+
+<section class="pk-tab" id="people" hidden>
+<p class="lead">Life expectancy rose from <b data-draw="v" data-source="facts" data-field="value" data-where="id=life0" data-f=".0f">—</b> years in 2000 to <b data-draw="v" data-source="facts" data-field="value" data-where="id=life1" data-f=".0f">—</b> in <span data-draw="fig" data-text="{life_year}">—</span>, and <b data-draw="v" data-source="facts" data-field="value" data-where="id=elec" data-f=".0f">—</b>% of people had electricity by <span data-draw="fig" data-text="{elec_year}">—</span>. Stunting has barely moved: <b data-draw="v" data-source="facts" data-field="value" data-where="id=stunt" data-f=".0f">—</b>% of children under five were stunted in <span data-draw="fig" data-text="{stunt_year}">—</span>.</p>
+<div class="pk-card" id="card-jobs" data-embeddable><h2>Where people work</h2><p class="sub">Million jobs, FY21. Sectors not published separately are left out. Source: Asian Development Bank.</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-jobs" data-source="sectorsize"></div></div>
+<div class="pk-card" id="card-people"><h2>Living standards, then and now</h2><p class="sub">First and latest years published. Source: World Bank.</p><div class="pk-scroll"><table class="pk-ppl" data-source="people" data-row-key="measure"><thead><tr><th data-field="measure">Measure</th><th data-field="unit">Unit</th><th data-field="first_year">From</th><th data-field="first_value">Value</th><th data-field="latest_year">To</th><th data-field="latest_value">Value</th></tr></thead><tbody data-draw="t-people"></tbody></table></div></div>
+<div class="pk-card" id="card-hdi"><h2>Human development in South Asia, 2015</h2><p class="sub">The index runs from 0 to 1 and joins health, schooling and income. Income is in 2011 dollars adjusted for local prices. Source: UNDP, 2016 report.</p><div class="pk-scroll"><table class="pk-one" data-source="humandev" data-row-key="country"><thead><tr><th data-field="country">Country</th><th data-field="world_rank">World rank</th><th data-field="hdi">Index</th><th data-field="life_expectancy">Life expectancy, years</th><th data-field="expected_schooling">Expected schooling, years</th><th data-field="mean_schooling">Average schooling, years</th><th data-field="income_per_person">Income per person, $</th></tr></thead><tbody data-draw="t-hdi"></tbody></table></div></div>
+<div class="pk-card" id="card-more"><h2>Population, land and water</h2><p class="sub">First and latest years published. Source: World Bank.</p><div class="pk-scroll"><table class="pk-ppl" data-source="moremeasures" data-row-key="measure"><thead><tr><th data-field="measure">Measure</th><th data-field="unit">Unit</th><th data-field="first_year">From</th><th data-field="first_value">Value</th><th data-field="latest_year">To</th><th data-field="latest_value">Value</th></tr></thead><tbody data-draw="t-more"></tbody></table></div></div>
+</section>
+
+<section class="pk-tab" id="firms" hidden>
+<p class="lead">Listed companies were worth Rs <b data-draw="fig" data-text="{mcap:.1f}">—</b> trillion on <span data-draw="fig" data-text="{mcap.period}">—</span>. At the end of <span data-draw="fig" data-text="{wb_year_t}">—</span> the market was worth <b data-draw="fig" data-text="{mcap_gdp:.0f}">—</b>% of GDP.</p>
+<p class="sub">Share prices belong to the Pakistan Stock Exchange, which does not allow them to be copied or republished without permission. For a live price, use the exchange’s own <a href="https://dps.psx.com.pk/">data portal</a>.</p>
+<div class="pk-two">
+<div class="pk-card" id="card-wmcap" data-embeddable><h2>Stock market value</h2><p class="sub">% of GDP, end of year. Source: World Bank.</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-wmcap" data-source="worldmore"></div></div>
+<div class="pk-card" id="card-windex" data-embeddable><h2>Yearly change in share prices</h2><p class="sub">%, in US dollars, S&amp;P index for Pakistan. Source: World Bank.</p><div class="pk-chart pk-h260 dash-skeleton" data-draw="c-windex" data-source="worldmore"></div></div>
+</div>
+<div class="pk-card" id="card-fsa"><h2>Accounts of listed non-financial firms, 2023</h2><p class="sub">Rs billion, from the State Bank's analysis. Sales and profit leave out April to June. Debt and equity are for December 2023.</p><div class="pk-scroll"><table class="pk-sub" data-source="firmaccounts" data-row-key="company"><thead><tr><th data-field="company">Company</th><th data-field="sector">Industry</th><th data-field="sales_2023">Sales</th><th data-field="sales_2022">Sales, 2022</th><th data-field="profit_2023">Profit</th><th data-field="margin_pct">Margin, %</th><th data-field="equity">Equity</th><th data-field="debt">Debt</th></tr></thead><tbody data-draw="t-fsa"></tbody></table></div></div>
+</section>
+
+<section class="pk-tab" id="sources" hidden>
+<p class="lead">The figures come from government bodies and international organisations that publish them for the public. A few early budget totals, FY02 to FY08, come from research institutes and newspapers reporting the budget.</p>
+<p class="sub">Last automatic check: <span data-draw="fig" data-text="{checked}">—</span>.</p>
+<div class="pk-card" id="card-src"><h2>Where each set of figures comes from</h2><p class="sub">“By itself” means a weekly job fetches it. The others change when someone adds a newer file.</p><div class="pk-scroll"><table class="pk-src" data-source="sources" data-row-key="data"><thead><tr><th data-field="data">Figures</th><th data-field="tab">Tab</th><th data-field="publisher">Publisher</th><th data-field="updates">How it updates</th><th data-field="to">Runs to</th></tr></thead><tbody data-draw="t-src"></tbody></table></div></div>
+<div class="pk-card" id="card-links"><h2>Private sources, as links only</h2><p class="sub">These are privately owned, so this page uses none of their figures.</p><ul class="pk-adv"><li><a href="https://www.zameen.com/">Zameen.com</a><span>House prices and rents</span></li><li><a href="https://dps.psx.com.pk/">Pakistan Stock Exchange data portal</a><span>Share prices, KSE-100 index and company results</span></li><li><a href="https://portal.karandaaz.com.pk/">Karandaaz data portal</a><span>Bond yields, financial inclusion and other series</span></li></ul></div>
+</section>
+
+</div></main>
+<script src="d3.min.js"></script>
+<script src="runtime.js"></script>
+</body>
+</html>

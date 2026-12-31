@@ -1,0 +1,50 @@
+data,tab,publisher,updates,to,link
+"Growth, sectors, trade, investment and prices by year","Home, Sectors",World Bank,"By itself, weekly",@macro.year,https://data.worldbank.org/country/pakistan
+Economic growth since 1961,Home,World Bank,"By itself, weekly",@growthlong.year,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=PK
+"Money, credit, bad loans, reserves, and spending on education, health and defence","Budget, Monetary Policy",World Bank,"By itself, weekly",@moneyyearly.year,https://data.worldbank.org/country/pakistan
+"Current account, foreign investment, factory growth, internet, phones and stock market value","Trade, Industry, Digital, Foreign investment, Listed companies",World Bank,"By itself, weekly",@worldmore.year,https://data.worldbank.org/country/pakistan
+Living standards,People,World Bank,"By itself, weekly",Latest published,https://data.worldbank.org/country/pakistan
+"Population, land and water",People,World Bank,"By itself, weekly",Latest published,https://data.worldbank.org/country/pakistan
+Inflation by spending category,Home,Pakistan Bureau of Statistics,"By itself, weekly",Latest month,https://www.pbs.gov.pk/price-statistics/
+"Growth, inflation, current account and unemployment outlook",Home,"International Monetary Fund, World Economic Outlook","By itself, weekly",@imf.year,https://www.imf.org/external/datamapper/profile/PAK
+"Monthly inflation, interest rates and exchange rates",Monetary Policy,Pakistan Bureau of Statistics; State Bank of Pakistan; IMF International Financial Statistics,"Inflation by itself, weekly. The rest from State Bank releases",@monthly.month,https://www.sbp.org.pk/
+Headline indicators,Home,"Pakistan Bureau of Statistics; State Bank of Pakistan; Finance Division, Government of Pakistan","Inflation by itself, weekly. The rest from the monthly outlook",See the table on Home,https://www.finance.gov.pk/
+"Federal budgets as planned, FY02 to FY27",Budget,"Finance Division, Government of Pakistan, Budget in Brief. FY02 to FY08 from Social Policy and Development Centre, Institute of Policy Studies and Dawn reports of the budget","Each June, from the new budget",@budgetplan.year,https://finance.gov.pk/fb_2026_27.html
+"What governments earned and spent, FY01 to FY26",Budget,"Finance Division, Government of Pakistan, Economic Survey; State Bank of Pakistan bulletins, chapter 10","Each autumn, from the State Bank bulletin",@budgetactual.year,https://www.sbp.org.pk/assets/documents/bulletin/MSB_NOV_2026_Chap10.pdf
+Policy rate decisions,Monetary Policy,State Bank of Pakistan,"After each meeting, about every six weeks",@ratedecisions.date,https://www.sbp.org.pk/
+Interest rates now,Monetary Policy,State Bank of Pakistan,From the State Bank home page,@moneymarket.as_of,https://www.sbp.org.pk/
+Bank lending and deposit rates by month,Monetary Policy,"State Bank of Pakistan, Monetary Policy Information Compendium",From a State Bank file,@bankmargin.month,https://www.sbp.org.pk/assets/document/publications/MPIC_October_2026.pdf
+Lending and deposit rates by type of bank,Monetary Policy,State Bank of Pakistan,From a State Bank file,2025-02,https://www.sbp.org.pk/ecodata/index2.asp
+Bank loans to private business,Monetary Policy,State Bank of Pakistan,From a State Bank file,2025-02,https://www.sbp.org.pk/ecodata/index2.asp
+Bank deposits by holder,Monetary Policy,State Bank of Pakistan,From a State Bank file,2025-02,https://www.sbp.org.pk/ecodata/index2.asp
+Central government debt,Budget,State Bank of Pakistan,From a State Bank file,2025-02,https://www.sbp.org.pk/ecodata/index2.asp
+Foreign debt payments,Budget,State Bank of Pakistan,From a State Bank file,2024-12,https://www.sbp.org.pk/ecodata/index2.asp
+Foreign debt in dollars,Budget,State Bank of Pakistan,From a State Bank file,@externaldebt.year,https://www.sbp.org.pk/ecodata/index2.asp
+Quarterly growth by sector,Sectors,Pakistan Bureau of Statistics,"Every three months, from the national accounts release",@quarterly.quarter,https://www.pbs.gov.pk/national-accounts-tables/
+Growth inside each sector,Sectors,Pakistan Bureau of Statistics,"Every three months, from the national accounts release",FY27 Q1,https://www.pbs.gov.pk/national-accounts-tables/
+"Coal, gas and electricity",Sectors,"Asian Development Bank, Key Indicators",From the yearly ADB file,@energy.year,https://kidb.adb.org
+Size of each sector and jobs,"Sectors, People","Asian Development Bank, Key Indicators",From the yearly ADB file,FY22,https://kidb.adb.org
+What moved large factories,Industry,Pakistan Bureau of Statistics,"Monthly, from the manufacturing release",Oct 2026,https://www.pbs.gov.pk/large-scale-manufacturing-industries/
+Factory output by item,Industry,Pakistan Bureau of Statistics,From a State Bank file,2025-01,https://www.pbs.gov.pk/large-scale-manufacturing-industries/
+Bank loans to factories,Industry,State Bank of Pakistan,From a State Bank file,2025-02,https://www.sbp.org.pk/ecodata/index2.asp
+Accounts of listed firms by industry,Industry,"State Bank of Pakistan, Financial Statements Analysis",From a State Bank file,2023,https://www.sbp.org.pk/ecodata/index2.asp
+Accounts of listed non-financial firms,Listed companies,"State Bank of Pakistan, Financial Statements Analysis",From a State Bank file,2023,https://www.sbp.org.pk/ecodata/index2.asp
+What firms say about doing business,Industry,World Bank Enterprise Surveys,When a new survey is published,2022,https://www.enterprisesurveys.org/
+Largest goods exports,Trade,Pakistan Bureau of Statistics,"Monthly, from the trade release",Sep 2026,https://www.pbs.gov.pk/trade-summary/
+Textile exports by product,Trade,Pakistan Bureau of Statistics,"Monthly, from the trade release",Nov 2026,https://www.pbs.gov.pk/trade-summary/
+Exports and imports by month,Trade,State Bank of Pakistan,From a State Bank file,@trademonth.month,https://www.sbp.org.pk/ecodata/index2.asp
+Trade by country,Trade,State Bank of Pakistan,From a State Bank file,FY24,https://www.sbp.org.pk/ecodata/index2.asp
+Trade by group,Trade,State Bank of Pakistan,From a State Bank file,FY24,https://www.sbp.org.pk/ecodata/index2.asp
+Balance of payments,Trade,State Bank of Pakistan,From a State Bank file,2025-02,https://www.sbp.org.pk/ecodata/index2.asp
+Trade in services,Trade,State Bank of Pakistan,From a State Bank file,2025-02,https://www.sbp.org.pk/ecodata/index2.asp
+Export and import shares since 1957,Trade,"IMF, Direction of Trade Statistics",Fixed: a past study,2019,https://data.imf.org/
+Exports in 1995 and 2001,Trade,"BACI, CEPII: Gaulier and Zignago (2010)",Fixed: a past study,2001,http://www.cepii.fr/CEPII/en/bdd_modele/presentation.asp?id=37
+World commodity prices,Trade,"World Bank, Pink Sheet",From the monthly World Bank file,@commodities.month,https://www.worldbank.org/en/research/commodity-markets
+Foreign direct investment by sector,Foreign investment,State Bank of Pakistan,From a State Bank file,2025-02,https://www.sbp.org.pk/ecodata/index2.asp
+Profits sent abroad by country,Foreign investment,State Bank of Pakistan,From a State Bank file,2025-02,https://www.sbp.org.pk/ecodata/index2.asp
+Profits sent abroad by sector,Foreign investment,State Bank of Pakistan,From a State Bank file,2025-02,https://www.sbp.org.pk/ecodata/index2.asp
+ADB-financed contracts,Foreign investment,Asian Development Bank,Fixed: a past study,2023,https://www.adb.org/
+Electronic payments,Digital,State Bank of Pakistan,From a State Bank file,FY18,https://www.sbp.org.pk/ecodata/index2.asp
+Inflation in neighbouring countries,Home,"World Bank, Global Database of Inflation: Ha, Kose and Ohnsorge (2023)",From the yearly World Bank file,@neighbourcpi.year,https://www.worldbank.org/en/research/brief/inflation-database
+Currencies of neighbouring countries,Home,"IMF, International Financial Statistics",Fixed: a past study,@neighbourfx.year,https://data.imf.org/
+Human development in South Asia,People,"UNDP, Human Development Report 2016",Fixed: a past study,2015,https://hdr.undp.org/
