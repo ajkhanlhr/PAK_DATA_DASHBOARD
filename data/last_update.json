@@ -1,9 +1,11 @@
 {
  "checked": "1 January 2027",
  "notes": [
-  "IMF: not reachable (ProxyError, ProxyError), last outlook kept"
+  "World Bank: series to 2025",
+  "Bureau of Statistics: prices to Nov 2026",
+  "IMF: outlook to 2031"
  ],
  "changed": [
-  "neighbour_investment"
+  "imf_outlook"
  ]
 }
