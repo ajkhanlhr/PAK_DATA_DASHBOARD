@@ -24,13 +24,11 @@ jobs:
         with:
           python-version: '3.13'
       - name: Fetch new figures
-        if: github.event_name != 'push'
         run: |
           sudo apt-get update -q && sudo apt-get install -yq poppler-utils
           pip install -q pandas requests
           python scripts/refresh.py data
       - name: Save new figures
-        if: github.event_name != 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

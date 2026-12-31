@@ -18,4 +18,5 @@ A Layman,cpi<=7,"Prices are calmer, but not falling","A basket that cost Rs 1,00
 A Layman,real>=0,Check what your savings earn,"Money kept as cash loses about {cpi:.0f}% of its value in a year. Banks paid {deposit:.1f}% on average deposits in {margin_month}, so compare accounts and government savings schemes."
 A Layman,policy>=10,Avoid new expensive debt,"With the policy rate at {policy:.1f}%, credit cards and personal loans cost far more than that."
 A Layman,,Spend first on skills and children’s schooling,They protect a family better than anything else when prices rise. Digital skills can earn in dollars from home.
+A Layman,,"Put new savings to work, not only into gold, dollars or plots","Keep some cash for emergencies first. Then consider your own or a family business, new tools or skills, or shares and mutual funds through a firm licensed by the Securities and Exchange Commission. These help firms produce and hire, but their value can fall. The charts below show the evidence."
 A Layman,,Be careful with “guaranteed” returns,Anything promising far more than the {bill:.1f}% the government pays on three-month bills carries real risk or is a fraud.

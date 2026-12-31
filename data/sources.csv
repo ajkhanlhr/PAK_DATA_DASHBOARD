@@ -48,3 +48,5 @@ Electronic payments,Digital,State Bank of Pakistan,From a State Bank file,FY18,h
 Inflation in neighbouring countries,Home,"World Bank, Global Database of Inflation: Ha, Kose and Ohnsorge (2023)",From the yearly World Bank file,@neighbourcpi.year,https://www.worldbank.org/en/research/brief/inflation-database
 Currencies of neighbouring countries,Home,"IMF, International Financial Statistics",Fixed: a past study,@neighbourfx.year,https://data.imf.org/
 Human development in South Asia,People,"UNDP, Human Development Report 2016",Fixed: a past study,2015,https://hdr.undp.org/
+Investment in neighbouring countries,Home,World Bank,"By itself, weekly",@neighinvest.year,https://data.worldbank.org/indicator/NE.GDI.TOTL.ZS?locations=PK-IN-BD-LK
+"What savings became worth, 2006 to 2026",Home,"World Bank (gold), State Bank and Finance Ministry (rupee, share index), Bureau of Statistics (prices)","Once a year, after June",June 2026,https://www.worldbank.org/en/research/commodity-markets

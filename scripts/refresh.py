@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Refreshes the PAK_ECO_BD data files that a script may fetch by itself: World Bank, IMF and Pakistan Bureau of Statistics.
-   python3 refresh.py DATA_DIR [worldbank] [prices] [imf] [rates]
+   python3 refresh.py DATA_DIR [worldbank] [neighbours] [prices] [imf] [rates]
 The Pakistan Stock Exchange is left out on purpose: its terms forbid automated collection and republishing.
 Writes only files whose content changed and prints one line for each source. A source that fails leaves its files as they were."""
 import sys, re, io, time, json, subprocess, tempfile, os, traceback
@@ -83,6 +83,15 @@ def worldbank():
         d['latest_year'] = d.latest_year.astype(int); out(d, n)
     notes.append(f"World Bank: series to {max(s['gdp_rs_bn'])}")
 
+def neighbours():
+    """Investment as a share of GDP in four countries."""
+    n = {'PAK': 'pakistan', 'IND': 'india', 'BGD': 'bangladesh', 'LKA': 'sri_lanka'}
+    r = get('https://api.worldbank.org/v2/country/' + ';'.join(n) + '/indicator/NE.GDI.TOTL.ZS', params={'format': 'json', 'date': f'2000:{NOW.year}', 'per_page': 500}); t = {}
+    for x in r.json()[1]:
+        if x['value'] is not None: t.setdefault(int(x['date']), {})[n[x['countryiso3code']]] = round(x['value'], 1)
+    assert len(t) > 20 and all('pakistan' in v for v in t.values()), 'World Bank answered with gaps'
+    out(pd.DataFrame([{'year': y, **{k: t[y].get(k, '') for k in n.values()}} for y in sorted(t)]), 'neighbour_investment')
+
 def prices():
     for back in range(0, 4):
         d = (NOW.replace(day=1) - timedelta(days=1 + 0)).replace(day=1)
@@ -116,11 +125,23 @@ def prices():
     notes.append(f'Bureau of Statistics: prices to {lab(last)}')
 
 def imf():
-    n = {'NGDP_RPCH': 'growth', 'PCPIPCH': 'inflation', 'BCA_NGDPD': 'current_account', 'LUR': 'unemployment'}; s = {}
+    n = {'NGDP_RPCH': 'growth', 'PCPIPCH': 'inflation', 'BCA_NGDPD': 'current_account', 'LUR': 'unemployment'}; s = {}; why = []
+    def ask(u):
+        try: r = H.get(u, timeout=60)
+        except requests.RequestException as e: why.append(type(e).__name__); return
+        if r.status_code == 200: return r
+        why.append(str(r.status_code))
     for code, name in n.items():
-        r = get(f'https://www.imf.org/external/datamapper/api/v1/{code}/PAK')
-        if not r: notes.append('IMF: not reachable, last outlook kept'); return
+        r = ask(f'https://www.imf.org/external/datamapper/api/v1/{code}/PAK')
+        if not r: s = {}; break
         s[name] = {y: v for y, v in r.json()['values'].get(code, {}).get('PAK', {}).items() if v is not None}
+    if not s:  # the IMF's data service carries the same outlook
+        r = ask('https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/PAK.' + '+'.join(n) + '.A?startPeriod=2000')
+        if not r: notes.append(f"IMF: not reachable ({', '.join(why)}), last outlook kept"); return
+        for head, body in re.findall(r'<(?:\w+:)?Series\b([^>]*)>(.*?)</(?:\w+:)?Series>', r.text, re.S):
+            code = re.search(r'\bINDICATOR="(\w+)"', head)
+            if code and code[1] in n: s[n[code[1]]] = {y: float(v) for o in re.findall(r'<(?:\w+:)?Obs\b([^>]*)', body) for y, v in [(re.search(r'TIME_PERIOD="(\d{4})"', o)[1], (re.search(r'OBS_VALUE="([^"]+)"', o) or [0, 'nan'])[1])] if v.lower() != 'nan'}
+        assert len(s) == 4, 'IMF data service answered in another form'
     assert len(s['growth']) > 20 and str(NOW.year) in s['growth'], 'IMF answered with gaps'
     ys = sorted({y for x in s.values() for y in x if y >= '2000'})
     out(pd.DataFrame([{'year': int(y), **{k: x.get(y, '') for k, x in s.items()}} for y in ys]), 'imf_outlook'); notes.append(f'IMF: outlook to {ys[-1]}')
@@ -134,7 +155,7 @@ def rates():
     out(m, 'monthly')
     q = rd('kpis').set_index('id', drop=False); d = datetime.strptime(r.date.iloc[-1], '%Y-%m-%d'); q.loc['policy', ['value', 'period']] = [float(r.rate.iloc[-1]), d.strftime('%-d %b %Y')]; out(q, 'kpis')
 
-for f in (worldbank, prices, imf, rates):
+for f in (worldbank, neighbours, prices, imf, rates):
     if only and f.__name__ not in only: continue
     try: f()
     except Exception as e: notes.append(f'{f.__name__}: FAILED, files left as they were ({type(e).__name__}: {e})'); traceback.print_exc()

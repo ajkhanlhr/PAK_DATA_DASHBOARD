@@ -13,6 +13,7 @@ The weekly job updates World Bank, IMF and Pakistan Bureau of Statistics price f
 | Every two months | Monetary Policy Information Compendium | https://www.sbp.org.pk/ , Monetary Policy | Lending and deposit rates by month |
 | Every three months | Quarterly National Accounts tables | https://www.pbs.gov.pk/national-accounts-tables/ | Sectors tab |
 | Every June | Budget in Brief | https://www.finance.gov.pk/ , Federal Budget | Budget tab, planned figures |
+| Every July | Gold price for June (World Bank Pink Sheet), rupee rate and KSE-100 for end-June (Economic Update and Outlook) | https://www.worldbank.org/en/research/commodity-markets and https://www.finance.gov.pk/ | Savings charts on Home |
 | Every autumn | Statistical Bulletin, chapter 10, Public Finance | https://www.sbp.org.pk/ , Publications | Budget tab, actual spending |
 | Every year | Financial Statements Analysis of listed non-financial companies | https://www.sbp.org.pk/ecodata/index2.asp | Industry and Listed companies tabs |
 
