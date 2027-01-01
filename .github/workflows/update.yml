@@ -20,6 +20,8 @@ jobs:
       url: https://ajkhanlhr.github.io/PAK_DATA_DASHBOARD/
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main   # re-running an old run still publishes the newest version
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
